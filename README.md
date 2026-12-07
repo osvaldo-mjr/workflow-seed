@@ -16,6 +16,8 @@ From then on the workflow is the project's own and improves through its own retr
 
 ## Use
 
+First answer one question for yourself: does the company allow an AI coding agent on this code? If not, stop here. Opening a session in the project already lets the agent read it.
+
 ```sh
 mkdir -p ~/.claude-<company>
 curl -fsSL https://raw.githubusercontent.com/osvaldo-mjr/workflow-seed/main/bootstrap.sh -o /tmp/seed-bootstrap.sh

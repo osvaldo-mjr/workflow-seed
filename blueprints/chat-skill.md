@@ -1,4 +1,4 @@
-# Blueprint: chat skill (`<prefix>-chat`)
+# Blueprint: chat skill (`<prefix>-answering-chat`)
 
 ## Purpose
 

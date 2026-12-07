@@ -15,12 +15,20 @@ The seed lives at the path the `start` skill gave you; call it `<seed>`.
 
 ## Phase 1: Policy gate
 
-Read: `<seed>/interview.md`, section **Policy**.
+Read nothing in the project yet. Ask one question alone:
 
-Ask the policy questions before anything else. Record the answers in `$CLAUDE_CONFIG_DIR/start-notes.md` (your working notes for this run).
+1. Does the company allow an AI coding agent on this code, and with which data (source only, test data, production data, customer data)?
 
-- AI use on this code is not allowed, or allowed with data the session would have to read: stop. Say why, delete the seed as in phase 7, and write nothing else.
-- Knowledge sharing unknown or "nothing in the repository": everything stays in the personal directory; phase 4 proposes no file for the project repository.
+- **Not allowed:** stop. Write `$CLAUDE_CONFIG_DIR/seed-origin.md` with the date and "stopped at phase 1: AI use not allowed", delete the seed clone, the `start` skill folder and `skills/` if it is then empty, and tell the developer to close this session. Nothing else is written.
+- **Allowed with limits:** record which data the session must not read (for example fixtures with real customer data); phase 2 skips those files and every created skill repeats the limit.
+
+Then ask:
+
+2. Is there a policy on sharing internal knowledge? May AI rules be committed to the repository, and does the team approve them?
+
+Unknown or "nothing in the repository": everything stays in the personal directory, and phase 4 proposes no file for the project.
+
+Record the answers in `$CLAUDE_CONFIG_DIR/start-notes.md` (your working notes for this run).
 
 End: the developer confirmed the answers.
 
@@ -34,7 +42,11 @@ Read the project, not the seed. Cover:
 - existing AI config: `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `.github/copilot-instructions.md`, `.claude/`;
 - PR template, commit conventions (from `git log`), branch names, code owners;
 - how the team avoids duplication today (component or utility catalogs, shared modules);
-- signs of the deploy model (deploy workflows, environments) and of monitoring (SDKs in dependencies).
+- signs of the deploy model (deploy workflows, environments) and of monitoring (SDKs in dependencies);
+- work that spans several PRs: PRs merged into a long lived branch that later merged into the main branch (a branch name alone is not evidence);
+- review history: whether merged PRs with review comments are reachable (a shallow clone or no network means the self review catalog starts empty).
+
+Existing AI config is not replaced silently. List each rule that would conflict with a seed idea (a different tracker, "never push without an explicit request", another skill set); each conflict becomes a question in phase 4.
 
 Write each finding in `start-notes.md` marked 🟢 (read in a file, with `path:line`), 🟡 (inferred, saying from what) or 🔴 (unknown). Every 🔴 that matters becomes an interview question.
 
@@ -44,7 +56,7 @@ End: summary shown.
 
 ## Phase 3: Interview
 
-Read: the rest of `<seed>/interview.md`.
+Read: `<seed>/interview.md`.
 
 Ask only the topics phase 2 did not answer, in one numbered batch, each with your recommendation and what the answer changes. Ask a follow up batch only for answers that open a new question.
 
@@ -52,11 +64,11 @@ End: every topic has an answer or the developer's "skip", recorded in `start-not
 
 ## Phase 4: Proposal
 
-Read: `<seed>/ideas/README.md` and `<seed>/blueprints/README.md`; then each idea and blueprint you are unsure about.
+Read: `<seed>/ideas/README.md` and `<seed>/blueprints/README.md` (its table says when each piece is created). Open an idea file only to adapt it or to leave it out (its **When not to use** gives the reason).
 
 Decide, for this project:
 
-1. **Prefix**: the project's initials from phase 3, lower case (for example `abc`). Every created skill is named `<prefix>-<verb>-<object>` (for example `abc-executing-task`), except `jarvis`.
+1. **Prefix**: the project's initials from phase 3, lower case (for example `abc`). Every created skill is named `<prefix>-<name>` with the name its blueprint gives (for example `abc-executing-task`), except `jarvis`.
 2. **Ideas**: each one applied, adapted (say how) or left out (say why, from its **When not to use**).
 3. **Pieces**: each blueprint created or not. Conditional blueprints say what turns them on.
 
@@ -66,13 +78,16 @@ Show the proposal as one message:
 - each skill with its name and the one line description it will carry;
 - ideas left out, with the reason;
 - outside plugins the workflow would use (install only with the developer's ok);
+- each conflict with existing AI config from phase 2, with your recommendation (keep the existing rule, adapt the new skill to it, or retire the old file, which only the developer does);
 - questions, numbered, each with a recommendation.
 
 End: the developer approved the proposal (with changes, if any).
 
 ## Phase 5: Create
 
-For each approved piece, read its blueprint and the ideas it lists, then write the file. One piece at a time, in this order: `claude-md`, `memory`, `jarvis`, `task-skill`, `self-review-skill`, then the rest, `updating-skills` last.
+For each approved piece, read its blueprint and the ideas it lists, then write the file. One piece at a time, in this order: `claude-md`, `memory` (it moves the notes worth keeping out of `start-notes.md`), `jarvis` when approved, `task-skill`, `self-review-skill`, then the rest, `updating-skills` last.
+
+Auto memory for this project lives in `$CLAUDE_CONFIG_DIR/projects/<project path with every / replaced by ->/memory/`, with `MEMORY.md` as its index.
 
 Every skill you write:
 
@@ -87,7 +102,7 @@ End: every approved piece exists.
 
 ## Phase 6: Try
 
-For each created skill, run its blueprint's **Try it** on a real or realistic case from this project, without changing project code, pushing, or writing to any outside tool. Fix what the try shows and try again.
+For each created piece, run its blueprint's **Try it** on a real or realistic case from this project, without changing project code, pushing, or writing to any outside tool. A try that asks for a fresh session runs as a subagent that gets only the files the try names. A try the project cannot support (no review history, an app that does not run locally) is reported as not run, with the reason. Fix what the tries show and try again.
 
 Show the developer, per skill: what was tried, what it produced, what was fixed.
 
@@ -96,7 +111,7 @@ End: every try passed, or the developer accepted what is left.
 ## Phase 7: Hand over and delete
 
 1. Write `$CLAUDE_CONFIG_DIR/seed-origin.md`: seed commit (from the `start` skill), date, prefix, ideas applied, adapted and left out (one line each, with the reason), pieces created with their paths.
-2. Delete `$CLAUDE_CONFIG_DIR/start-notes.md` after moving into memory what is worth keeping (policy answers, tools, decisions), following the memory blueprint you applied.
+2. Delete `$CLAUDE_CONFIG_DIR/start-notes.md` (phase 5 already moved what is worth keeping into memory).
 3. Delete the seed clone `<seed>` and the `start` skill folder `$CLAUDE_CONFIG_DIR/skills/start`.
 4. Check: `<seed>` and `$CLAUDE_CONFIG_DIR/skills/start` no longer exist, and `git status` in the project shows only what phase 4 approved.
 5. Tell the developer what was created, how the workflow improves itself from now on (retrospectives, the `updating-skills` piece), and that an improvement useful to any project can be sent back to the seed by hand.

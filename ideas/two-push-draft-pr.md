@@ -10,6 +10,7 @@ A pull request opened only at the end hides the code from the developer for hour
 Before the change, the developer saw code only at the end and asked for direction changes after the self review had already run. With the early draft, he reviewed while the review passes ran, and his findings joined the next fix batch. Asking the review bot only after the final push and green checks reduced each pull request to about one review round. Visual changes wait for the developer's own look before leaving draft, which caught layout issues the tests did not.
 
 ## How to adapt
+- Whether the first push and the draft PR happen without asking is the developer's choice, written in the explicit ok list; the default is to ask, with the exact PR text shown.
 - The first push still requires the local gates and a check that the diff holds no secret or personal data.
 - With no review bot, the final push is when human reviewers are tagged.
 - If CI is expensive, the first push may skip optional jobs where the CI system allows it.

@@ -22,7 +22,7 @@ In the personal CLAUDE.md, a short **Memory** paragraph:
 - one fact per file; the index line is a link and a short hook;
 - do not save what the repository, git or the tracker already records.
 
-First memories written at phase 7, from `start-notes.md`:
+First memories written in phase 5, right after `claude-md`, from `start-notes.md`:
 
 - `reference-tools.md`: tracker, chat, monitoring, review tools and how the session reaches each one (no credentials);
 - `project-policy.md`: the policy answers with the date;

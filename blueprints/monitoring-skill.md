@@ -1,4 +1,4 @@
-# Blueprint: monitoring skill (`<prefix>-monitoring`)
+# Blueprint: monitoring skill (`<prefix>-checking-monitoring`)
 
 ## Purpose
 

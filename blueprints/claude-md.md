@@ -18,7 +18,8 @@ The developer's own rules for every session in this company, loaded at startup f
 - Deploy model: how the Safety section words the merge rule.
 - Tracker and chat: what "outward" means in the ok list.
 - Stand in: the Away section (absent when nobody may approve).
-- Policy: an `@AGENTS.md` import line only when that file exists in the repository.
+- Policy: an import of the repository's `AGENTS.md` by its absolute path, only when that file exists (this CLAUDE.md lives outside the repository).
+- Jarvis: follow ups go through it when it is created, otherwise to a plain `follow-ups.md` in the config directory.
 
 ## Sections of the generated file
 
@@ -26,7 +27,7 @@ The developer's own rules for every session in this company, loaded at startup f
 2. **Environment**: repository path, runtime versions, the commands for local run, tests and gates (from phase 2), the git hosting identity and how to check it before every write.
 3. **Safety**: what a merge does; the explicit ok list (push, PR, outward text, production, deleting); production untouched unless asked.
 4. **Before every push**: the gates by exit code and the self review rule (names the self review skill).
-5. **Follow ups**: recorded at once through `jarvis`.
+5. **Follow ups**: recorded at once (through `jarvis`, or in `follow-ups.md` when jarvis was left out).
 6. **Work log** (only with client reporting): the one line command after each delivery.
 7. **Retrospective**: at the last step of a skill, at most three suggestions, applied only when accepted.
 8. **Writing config**: short CLAUDE.md, third person skill descriptions, references one level deep, the prefix rule, every change tried before kept.

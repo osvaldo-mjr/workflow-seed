@@ -2,9 +2,9 @@
 
 ## Purpose
 
-A script that appends one sentence per delivery to a daily file, and a skill `<prefix>-daily-text` that turns a day's lines into the text the client reads (status update, invoice line, time log).
+A script that appends one sentence per delivery to a daily file, and a skill `<prefix>-writing-client-text` that turns a day's or a week's lines (the cadence the client expects) into the text the client reads (status update, invoice line, time log).
 
-Created only when: the developer reports work to a client (interview topic 12).
+Created only when: the developer reports work to a client (interview topic Client reporting).
 
 ## Ideas applied
 
@@ -22,7 +22,7 @@ Created only when: the developer reports work to a client (interview topic 12).
 
 The personal CLAUDE.md gets the rule: after finishing any task step, append one sentence saying what was delivered, starting with the task key, ending with the short commit hash when there is one.
 
-`<prefix>-daily-text/SKILL.md`: read the day's file, group by task, write the client text in plain words (no hashes, no internal names), show it for approval.
+`<prefix>-writing-client-text/SKILL.md`: read the files of the period, group by task, write the client text in plain words (no hashes, no internal names), show it for approval.
 
 ## Size limit
 

@@ -1,4 +1,4 @@
-# Blueprint: self review skill (`<prefix>-self-review`)
+# Blueprint: self review skill (`<prefix>-running-self-review`)
 
 ## Purpose
 
@@ -28,7 +28,7 @@ SKILL.md:
 
 References: `index.md`, the category files (start with one, `local.md`), `pass-brief.md` (the prompt for a subagent pass), and a companion skill `<prefix>-updating-self-review` that adds categories from outside findings.
 
-Seed the catalog from the repository's last 20 merged PRs: review comments and fix commits become the first categories when phase 2 can read them.
+Seed the catalog from the repository's last 20 merged PRs (review comments and fix commits) when phase 2 found that history reachable; otherwise start with one category from the team's known risks and say the catalog grows from the first outside review.
 
 ## Size limit
 
