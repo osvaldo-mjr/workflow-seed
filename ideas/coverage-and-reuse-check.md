@@ -1,0 +1,23 @@
+# Coverage and reuse check in the self review
+
+## What
+Once per self review pass, on the whole branch:
+- Map each approved requirement (`R1`, `R2` from the plan, or the task's acceptance criteria numbered in order) to a test on every path that applies it: each caller, server and client, each save path. A path with no test is a bug. A requirement only a real session can show maps to a manual test step.
+- Flag each hunk that adds behavior no requirement asks for and the plan does not list. Updated call sites and tests that pin existing behavior are not scope.
+- For every function, component, hook, constant, query and test helper the branch adds, search the repository for one with the same purpose (name variants, the key literal, the formula). List each search and its result, so an empty search is visible.
+
+## Why
+A requirement tested on one path ships broken on the other (the browser validates, the server does not). Unrequested behavior grows review surface and slips past the developer's approval. Duplicates drift apart: two formulas for the same number soon disagree on screen.
+
+## Evidence
+Outside reviewers found, more than once, a rule enforced in the lower layer but skipped by the upper layer's early return, and a second helper that recomputed what an existing one already did. Mapping requirements to paths caught the first kind before push; listing each reuse search, including the empty ones, caught the second, because a reviewer could see which names were never searched.
+
+## How to adapt
+- Use the plan's requirement numbers when the workflow has a plan; otherwise number the task's criteria.
+- Search with the project's tools (ripgrep, IDE symbol search, a component catalog, a shared utilities folder).
+- Treat a same purpose match as a finding with both `file:line`, fixed by reusing the existing one or explaining why it does not fit.
+- Unrequested behavior is a suggestion for the developer to keep or drop, never silently kept.
+
+## When not to use
+- Prototypes meant to be thrown away.
+- Branches that only delete code or only change text.
