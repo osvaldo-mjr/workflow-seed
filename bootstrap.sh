@@ -26,13 +26,6 @@ if [ -e "$CONFIG_DIR/skills/start" ]; then
 fi
 
 CLONE_DIR="$(mktemp -d "${TMPDIR:-/tmp}/workflow-seed-XXXXXX")"
-case "$(pwd)/" in
-  "$CLONE_DIR"/*)
-    echo "run this from outside $CLONE_DIR" >&2
-    rmdir "$CLONE_DIR"
-    exit 2
-    ;;
-esac
 
 git clone --quiet --depth 1 "$SEED_URL" "$CLONE_DIR"
 COMMIT="$(git -C "$CLONE_DIR" rev-parse --short HEAD)"
