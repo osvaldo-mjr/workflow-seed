@@ -19,7 +19,8 @@ Read nothing in the project yet. Ask one question alone:
 
 1. Does the company allow an AI coding agent on this code, and with which data (source only, test data, production data, customer data)?
 
-- **Not allowed:** stop. Write `$CLAUDE_CONFIG_DIR/seed-origin.md` with the date and "stopped at phase 1: AI use not allowed", delete the seed clone, the `start` skill folder and `skills/` if it is then empty, and tell the developer to close this session. Nothing else is written.
+- **Not allowed:** stop, without asking question 2. Write `$CLAUDE_CONFIG_DIR/seed-origin.md` with the seed commit, the date and "stopped at phase 1: AI use not allowed", delete the seed clone, the `start` skill folder and `skills/` if it is then empty, and tell the developer to close this session. Nothing else is written.
+- **Unknown:** pause. Keep the seed, write nothing, and tell the developer to run `/start` again once they know.
 - **Allowed with limits:** record which data the session must not read (for example fixtures with real customer data); phase 2 skips those files and every created skill repeats the limit.
 
 Then ask:
