@@ -1,0 +1,39 @@
+# Blueprint: self review skill (`<prefix>-self-review`)
+
+## Purpose
+
+An adversarial review of the developer's own branch before the final push, so outside reviewers find nothing the session could have found. It has questions for every changed function, a catalog of defect categories that grows from real findings, a verification method and a fixed output.
+
+## Ideas applied
+
+- [bounded-self-review](../ideas/bounded-self-review.md), [coverage-and-reuse-check](../ideas/coverage-and-reuse-check.md)
+- [review-catalog-that-learns](../ideas/review-catalog-that-learns.md), [delegate-and-review](../ideas/delegate-and-review.md)
+
+## Interview answers that change it
+
+- Code review: which reviewers' findings seed and grow the catalog; the team's own review rules, if any, become the first categories.
+- Deploy model: how severe a missed defect is, which sets the pass limit.
+
+## Sections of the generated file
+
+SKILL.md:
+
+1. Scope: the base branch, the full diff, read each touched function whole with its callers.
+2. The questions per changed function: what happens the second time, does every path apply the rule, boundary values, can each test fail for its own defect, is every comment true. Adapt the examples to this codebase.
+3. Coverage and reuse, once per pass.
+4. The catalog: `references/index.md` (one line per category) and category files; load only what applies.
+5. Verification: run focused tests, mutate each guard and see red, restore.
+6. Findings: each fixed, disproved with `file:line`, accepted with a reason, or a follow up; pass limit and push gate.
+7. Output format: summary, counts, findings with `file:line` and a suggestion.
+
+References: `index.md`, the category files (start with one, `local.md`), `pass-brief.md` (the prompt for a subagent pass), and a companion skill `<prefix>-updating-self-review` that adds categories from outside findings.
+
+Seed the catalog from the repository's last 20 merged PRs: review comments and fix commits become the first categories when phase 2 can read them.
+
+## Size limit
+
+SKILL.md under 120 lines; categories in references, any size, indexed.
+
+## Try it
+
+Run one pass on a recently merged PR (read only, no mutation of the main checkout). It reports findings with `file:line` and the coverage table.

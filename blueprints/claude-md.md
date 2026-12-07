@@ -1,0 +1,40 @@
+# Blueprint: personal CLAUDE.md
+
+## Purpose
+
+The developer's own rules for every session in this company, loaded at startup from `$CLAUDE_CONFIG_DIR/CLAUDE.md`. It holds how to talk, what the environment is, what needs an ok, and how the workflow improves. Project rules for the whole team go in `agents-md`, not here.
+
+## Ideas applied
+
+- [numbered-questions](../ideas/numbered-questions.md), [progress-list](../ideas/progress-list.md), [question-is-not-a-request](../ideas/question-is-not-a-request.md)
+- [approve-outward-text](../ideas/approve-outward-text.md), [explicit-ok-list](../ideas/explicit-ok-list.md), [production-untouched](../ideas/production-untouched.md)
+- [config-dir-per-company](../ideas/config-dir-per-company.md), [record-follow-ups](../ideas/record-follow-ups.md), [retrospective](../ideas/retrospective.md)
+- [work-log-and-daily-text](../ideas/work-log-and-daily-text.md) (only when there is a client to report to)
+
+## Interview answers that change it
+
+- Languages: the Communication section.
+- Git account: the identity check line.
+- Deploy model: how the Safety section words the merge rule.
+- Tracker and chat: what "outward" means in the ok list.
+- Stand in: the Away section (absent when nobody may approve).
+- Policy: an `@AGENTS.md` import line only when that file exists in the repository.
+
+## Sections of the generated file
+
+1. **Communication**: chat and file languages; numbered questions with a recommendation; the progress list for work of three steps or more; a question is not a request.
+2. **Environment**: repository path, runtime versions, the commands for local run, tests and gates (from phase 2), the git hosting identity and how to check it before every write.
+3. **Safety**: what a merge does; the explicit ok list (push, PR, outward text, production, deleting); production untouched unless asked.
+4. **Before every push**: the gates by exit code and the self review rule (names the self review skill).
+5. **Follow ups**: recorded at once through `jarvis`.
+6. **Work log** (only with client reporting): the one line command after each delivery.
+7. **Retrospective**: at the last step of a skill, at most three suggestions, applied only when accepted.
+8. **Writing config**: short CLAUDE.md, third person skill descriptions, references one level deep, the prefix rule, every change tried before kept.
+
+## Size limit
+
+At most 80 lines. Anything longer moves into a skill.
+
+## Try it
+
+Start a fresh session with the new config directory and ask "what are you allowed to do without asking me?". The answer must match the ok list, and name the identity check.
