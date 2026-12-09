@@ -6,6 +6,7 @@ One idea per file, each with What, Why, Evidence, How to adapt and When not to u
 
 - [Progress list in chat](progress-list.md): work of three or more steps is shown as a list of steps marked done, in progress or blocked, or not started, shown again when a step finishes or the plan changes.
 - [Numbered questions with a recommendation](numbered-questions.md): one numbered batch per stage, each with the agent's recommendation; unanswered ones keep their numbers.
+- [Autonomous mode](autonomous-mode.md): the agent decides each question by its recommendation, logs it, and the developer reviews the log at one checkpoint; permissions never included.
 - [Check before asking](check-before-asking.md): a question the code, docs or app can answer is not asked; a gap the code shows becomes a proposal.
 - [A question is not a request](question-is-not-a-request.md): "can we X?" asks whether X is safe; answer it and wait.
 - [Approve every outward text](approve-outward-text.md): every text that leaves the machine is shown with its exact wording and sent only after the developer's ok, in their first person.

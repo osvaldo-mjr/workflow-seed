@@ -10,6 +10,7 @@ Created only when: the project ships work that spans several PRs (phase 2 finds 
 
 - [feature-branch](../ideas/feature-branch.md), [docs-sync](../ideas/docs-sync.md)
 - [plan-before-code](../ideas/plan-before-code.md) (at the phase level), [progress-list](../ideas/progress-list.md)
+- [autonomous-mode](../ideas/autonomous-mode.md): checkpoint before the feature branch is created and before each handover
 
 ## Interview answers that change it
 

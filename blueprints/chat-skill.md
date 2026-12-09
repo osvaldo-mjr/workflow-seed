@@ -9,6 +9,7 @@ Created only when: the interview says the session may read the chat or draft for
 ## Ideas applied
 
 - [approve-outward-text](../ideas/approve-outward-text.md), [jarvis](../ideas/jarvis.md), [record-follow-ups](../ideas/record-follow-ups.md)
+- [autonomous-mode](../ideas/autonomous-mode.md): checkpoint at the first draft shown for approval; sending stays a permission
 
 ## Interview answers that change it
 

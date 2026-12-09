@@ -9,6 +9,7 @@ A skill named `jarvis` (no prefix) that keeps track of what is waiting on whom: 
 - [jarvis](../ideas/jarvis.md), [record-follow-ups](../ideas/record-follow-ups.md)
 - [problem-first-proposals](../ideas/problem-first-proposals.md), [decided-proposals](../ideas/decided-proposals.md)
 - [numbered-questions](../ideas/numbered-questions.md)
+- [autonomous-mode](../ideas/autonomous-mode.md): checkpoint before any record change or message text
 
 ## Interview answers that change it
 

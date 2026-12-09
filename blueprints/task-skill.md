@@ -11,6 +11,7 @@ One task from the tracker, from reading it to merged: plan, delegated coding, re
 - [two-push-draft-pr](../ideas/two-push-draft-pr.md), [bounded-self-review](../ideas/bounded-self-review.md)
 - [headless-manual-test](../ideas/headless-manual-test.md) (when the project has a UI or an API to exercise)
 - [progress-list](../ideas/progress-list.md), [approve-outward-text](../ideas/approve-outward-text.md), [record-follow-ups](../ideas/record-follow-ups.md)
+- [autonomous-mode](../ideas/autonomous-mode.md): checkpoint before the first push; the plan approval is the first logged decision
 
 ## Interview answers that change it
 
