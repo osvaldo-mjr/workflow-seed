@@ -9,6 +9,7 @@ Created only when: the project has a UI or a public API to exercise, and phase 2
 ## Ideas applied
 
 - [headless-manual-test](../ideas/headless-manual-test.md), [production-untouched](../ideas/production-untouched.md)
+- [visual-plans](../ideas/visual-plans.md) (when approved): each approved layout state gets a step that reaches it in the real app and checks, by role and exact text, that every tagged component is present, visible and in the approved order; then one image pair per screen (the smallest phone size, tallest state) is compared for layout, not data
 
 ## Interview answers that change it
 

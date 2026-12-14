@@ -24,7 +24,7 @@ The developer's own rules for every session in this company, loaded at startup f
 
 ## Sections of the generated file
 
-1. **Communication**: chat and file languages; numbered questions with a recommendation; the progress list for work of three steps or more; a question is not a request; autonomous mode (the question at skill start, the decision log path, what it never covers, the checkpoint review).
+1. **Communication**: chat and file languages; numbered questions with a recommendation; the progress list for work of three steps or more; a question is not a request; autonomous mode (the question at skill start, the decision log path, what it never covers, plans included, the checkpoint review).
 2. **Environment**: repository path, runtime versions, the commands for local run, tests and gates (from phase 2), the git hosting identity and how to check it before every write.
 3. **Safety**: what a merge does; the explicit ok list (push, PR, outward text, production, deleting); production untouched unless asked.
 4. **Before every push**: the gates by exit code and the self review rule (names the self review skill).

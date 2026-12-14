@@ -6,12 +6,12 @@ One task from the tracker, from reading it to merged: plan, delegated coding, re
 
 ## Ideas applied
 
-- [ownership-check](../ideas/ownership-check.md), [plan-before-code](../ideas/plan-before-code.md)
+- [ownership-check](../ideas/ownership-check.md), [plan-before-code](../ideas/plan-before-code.md), [visual-plans](../ideas/visual-plans.md) (when approved: the plan of step 4 is the page)
 - [delegate-and-review](../ideas/delegate-and-review.md), [gates-by-exit-code](../ideas/gates-by-exit-code.md)
 - [two-push-draft-pr](../ideas/two-push-draft-pr.md), [bounded-self-review](../ideas/bounded-self-review.md)
 - [headless-manual-test](../ideas/headless-manual-test.md) (when the project has a UI or an API to exercise)
 - [progress-list](../ideas/progress-list.md), [approve-outward-text](../ideas/approve-outward-text.md), [record-follow-ups](../ideas/record-follow-ups.md)
-- [autonomous-mode](../ideas/autonomous-mode.md): checkpoint before the first push; the plan approval is the first logged decision
+- [autonomous-mode](../ideas/autonomous-mode.md): the run stops at the plan until the developer approves it, and autonomous mode starts after; checkpoint before the first push
 
 ## Interview answers that change it
 
@@ -20,6 +20,7 @@ One task from the tracker, from reading it to merged: plan, delegated coding, re
 - Deploy model: what "after the merge" checks (deploy status) and who runs migrations.
 - Git: branch naming; identity check before every write.
 - Work log: a log line after each delivered step, only with client reporting.
+- Visual plans: the plan language and its strings file, the plans folder, screenshot sizes, theme switching, local URL, sign in for screenshots, the showcase route or its absence, where Playwright is, how the page path is shown (interview topic 12).
 
 ## Sections of the generated file
 
@@ -31,7 +32,9 @@ SKILL.md:
 4. Commit message format (from the repository's history).
 5. Stop and report: the conditions that end the run early.
 
-References: `plan-example.md` (one realistic plan in the exact shape), `subagent-prompt.md` (the coding brief with constraints), `tracker.md` (ids, states, comment rules), and `pr-body.md` (the PR template sections and what each must prove).
+With visual plans, copy `<seed>/assets/plan-visuals/` (`scripts/`, `assets/`, `references/`) into the skill folder as it is, write `assets/plan-config.json` from `plan-config.example.json` and the interview answers, and write `assets/strings.<lang>.json` translated from `strings.en.json` when the plan language is not English (keys unchanged). Step 4 of SKILL.md gets a few lines: the plan is a page, how to run it in `references/plan-visuals.md`, the run stops at the plan until approved. Never paste the reference into SKILL.md.
+
+References: `plan-example.md` (one realistic plan in the exact shape; with visual plans none is written, because the copied `assets/example-plan/plan.json` is the example), `subagent-prompt.md` (the coding brief with constraints), `tracker.md` (ids, states, comment rules), and `pr-body.md` (the PR template sections and what each must prove).
 
 ## Size limit
 
@@ -39,4 +42,4 @@ SKILL.md under 150 lines; each reference under 120.
 
 ## Try it
 
-Pick a small real open task. Run the skill up to the plan only (no branch, no code, no tracker write). The plan has marked findings, a reuse section, numbered requirements, a task table with a test per requirement, and numbered questions.
+Pick a small real open task. Run the skill up to the plan only (no branch, no code, no tracker write). The plan has marked findings, a reuse section, numbered requirements, a task table with a test per requirement, and numbered questions. With visual plans: `python3 -I scripts/test_render_plan.py` and `node scripts/test_showcase_shots.mjs` pass, the plan renders with exit 0, and `check_plan_page.mjs` prints `mermaid_errors=0` (it needs Playwright and the network; without them, report the check as not run).

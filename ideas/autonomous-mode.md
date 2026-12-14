@@ -5,9 +5,11 @@ A skill that asks the developer questions starts by asking one: answer each ques
 
 The mark says how the decision was made: confirmed (read in the code or docs), inferred (from what), or unknown (only the developer knows). Unknown ones are listed first at the checkpoint.
 
+A plan is never decided in this mode: the run stops at it until the developer approves it, and autonomous mode starts after the approval.
+
 Autonomous mode never covers permissions: anything that needs the developer's ok in normal mode, as on the explicit ok list (push, pull request state, any text that leaves the machine, production, merge) and anything irreversible. A permission the work does not need yet (a tracker card move, a comment) is queued with a letter and the work goes on; one the work cannot continue without stops the run for the checkpoint review. A skill's stop conditions still stop it. A question the skill says the developer decides (scope, product behavior) is decided too, marked unknown, so it leads the review.
 
-The review shows, in order: the skill's own summary when it names one (for a task skill, the plan), the log with unknown marks first, then the queued actions with their exact text. "ok" accepts all of it. The changed log line records the developer's answer; a queued action whose text changed waits for the next review. After the review the run goes on in autonomous mode until the next stop. Each invocation of a skill asks the mode again, a resume included.
+The review shows, in order: the skill's own summary when it names one (for a task skill, what was built against the approved plan), the log with unknown marks first, then the queued actions with their exact text. "ok" accepts all of it. The changed log line records the developer's answer; a queued action whose text changed waits for the next review. After the review the run goes on in autonomous mode until the next stop. Each invocation of a skill asks the mode again, a resume included.
 
 ## Why
 Most questions an agent asks during routine work end with the developer accepting the recommendation ("yes", "ok", "agreed"). Each one still costs a wait, often long, because the developer is elsewhere. Reviewing a log of decisions at one moment is faster than answering them one by one, and nothing is lost: every decision is visible and reversible before anything leaves the machine. Keeping permissions out of the mode keeps the trust boundary where the ok list put it.

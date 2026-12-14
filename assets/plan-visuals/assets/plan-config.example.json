@@ -1,0 +1,47 @@
+{
+  "lang": "en",
+  "strings": "strings.en.json",
+  "plans_dir": "~/.claude-myproject/plans",
+  "sizes": [
+    {
+      "id": "desk",
+      "label": "Desktop 1280",
+      "width": 1280,
+      "height": 860
+    },
+    {
+      "id": "m390",
+      "label": "Phone 390",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "m375",
+      "label": "Phone 375x667",
+      "width": 375,
+      "height": 667
+    }
+  ],
+  "themes": {
+    "mode": "local_storage",
+    "key": "theme",
+    "values": [
+      "light",
+      "dark"
+    ]
+  },
+  "base_url": "http://localhost:3000",
+  "home_path": "/",
+  "showcase": null,
+  "sign_in": {
+    "path": "/sign-in",
+    "email_selector": "input[type=email], input[name=email]",
+    "password_selector": "input[type=password]",
+    "submit_selector": "button[type=submit]",
+    "email": "demo@example.test",
+    "password_file": "~/.config/my-project/demo-account.txt",
+    "password_pattern": "Password:\\s*(\\S+)"
+  },
+  "path_display": "posix",
+  "playwright_from": []
+}

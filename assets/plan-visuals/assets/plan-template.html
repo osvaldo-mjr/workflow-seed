@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan</title>
+<style>
+  body { margin:0; background:#f3f4f6; color:#111; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width:1400px; margin:0 auto; padding:22px; }
+  .chat { background:#1e1e1e; color:#ddd; border-radius:10px; padding:12px 16px; font-size:13.5px; line-height:1.55; margin:0 0 18px; white-space:pre-line; }
+  .chat .who { color:#9cdcfe; font-weight:700; margin-bottom:4px; white-space:normal; }
+  .plan { background:#fff; border-radius:12px; border:1px solid #ddd; padding:22px 26px; }
+  h1 { margin:0; font-size:24px; }
+  h2.sec { margin:30px 0 8px; font-size:19px; border-bottom:2px solid #eee; padding-bottom:4px; }
+  h3 { margin:16px 0 6px; font-size:15px; }
+  .part { margin-top:34px; padding:6px 12px; background:#f3f5fa; border-radius:8px; font-weight:700; color:#223; }
+  .meta { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 4px; }
+  .chip { font-size:12px; padding:2px 9px; border-radius:10px; background:#eef1f6; color:#223; }
+  .chip.w { background:#ffe7a3; }
+  .toc { font-size:13px; margin:10px 0; line-height:1.9; } .toc a { color:#1d4ed8; margin-right:12px; white-space:nowrap; }
+  ul.f li { margin:4px 0; font-size:14px; }
+  table.t { border-collapse:collapse; width:100%; font-size:13.5px; margin:6px 0; }
+  table.t th, table.t td { text-align:left; vertical-align:top; padding:6px 8px; border-bottom:1px solid #eee; }
+  table.t th { background:#f6f6f6; }
+  tr.k-new td { color:#176b2c; font-weight:600; } tr.k-removed td { color:#a11; text-decoration:line-through; }
+  tr.k-forbidden td:first-child { color:#a11; } tr.k-no_arrow td:first-child { color:#666; }
+  .howto { background:#eef4ff; border-left:4px solid #4a74d9; border-radius:6px; padding:7px 12px; margin:8px 0; font-size:13px; line-height:1.5; }
+  .howto b { color:#1c3d8f; }
+  .dg { background:#fff; border:1px solid #eee; border-radius:8px; padding:34px 10px 10px; margin:8px 0; position:relative; }
+  .dg > div { overflow-x:auto; }
+  .dg svg { max-width:none !important; height:auto; }
+  .dg .zoom { position:absolute; top:6px; right:8px; z-index:1; font:600 12px system-ui; background:#eef3ff; border:1px solid #c8d6f5; border-radius:6px; padding:3px 9px; cursor:pointer; }
+  .dg.full { position:fixed; inset:0; z-index:1000; margin:0; border-radius:0; overflow:auto; padding:18px; }
+  .mermaid-error { background:#fde2e1; border:1px solid #b33; color:#711; border-radius:6px; padding:8px 12px; font-size:13px; white-space:pre-wrap; }
+  .legend span { display:inline-block; padding:2px 8px; border-radius:4px; margin:2px 6px 2px 0; font-size:12px; }
+  .num { display:inline-block; min-width:22px; height:22px; line-height:22px; text-align:center; border-radius:11px; font-weight:700; font-size:12.5px; padding:0 5px; }
+  .n-new { background:#b7ebc4; } .n-changed { background:#ffe7a3; } .n-same { background:#e3e3e3; } .n-removed { background:#f7b4b4; }
+  .skip { font-size:13px; color:#555; background:#fafafa; border:1px dashed #ccc; border-radius:6px; padding:6px 10px; margin:12px 0; }
+  .ctrl { font-size:13px; margin:8px 0; line-height:2; } .ctrl a { color:#1d4ed8; text-decoration:underline; cursor:pointer; margin:0 3px; } .ctrl a.on { color:#111; font-weight:700; text-decoration:none; }
+  .shots { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+  .shots img { width:100%; border:1px solid #ccc; border-radius:8px; }
+  .shots.phone img { width:300px; border:7px solid #222; border-radius:22px; }
+  .cap { font-size:12px; font-weight:700; color:#555; text-transform:uppercase; letter-spacing:.04em; margin:0 0 4px; }
+  ol.q li { margin:8px 0; font-size:14px; } ol.q .rec { color:#176b2c; display:block; font-size:13px; margin-top:2px; }
+  .approve { background:#d8f3dc; border:1px solid #2e7d32; border-radius:8px; padding:10px 14px; margin-top:18px; font-size:14px; }
+  .win { background:#d8f3dc; border:1px solid #2e7d32; border-radius:6px; padding:8px 12px; margin:6px 0; font-size:13.5px; }
+  .cases { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; } .cases > div { min-width:0; }
+  details summary { cursor:pointer; font-weight:600; font-size:13.5px; }
+  pre.sql { background:#1e1e1e; color:#e6e6e6; padding:10px; border-radius:6px; font-size:12.5px; overflow-x:auto; }
+  ol.steps { font-size:14px; }
+  td.v { background:#fff7e0; } td.b { background:#e8f1ff; } td.db { background:#f3f3f3; font-family:monospace; font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+<script id="plan-data" type="application/json">/*PLAN_DATA*/</script>
+<script>
+(function () {
+  const DATA = JSON.parse(document.getElementById('plan-data').textContent);
+  const P = DATA.plan, CFG = DATA.config || {}, S = DATA.strings || {};
+  const T = k => (S[k] == null ? k : S[k]);
+  const B = P.blocks || {};
+  const root = document.getElementById('root');
+  const MERMAID = [];
+  if (CFG.lang) document.documentElement.lang = CFG.lang;
+
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function add(parent, tag, cls, text) { const e = el(tag, cls, text); parent.appendChild(e); return e; }
+  function howto(parent, key) { const box = add(parent, 'div', 'howto'); add(box, 'b', null, T('how_to_read')); box.appendChild(document.createTextNode(T(key))); }
+  function diagram(parent, name, src) { const box = add(parent, 'div', 'dg'); const pre = add(box, 'pre'); pre.textContent = src || ''; MERMAID.push({ node: pre, name: name, src: src || '' }); }
+  function table(parent, head, rows, rowClass) {
+    const t = add(parent, 'table', 't'); const tr = add(t, 'tr'); head.forEach(h => add(tr, 'th', null, h));
+    rows.forEach(r => {
+      const row = add(t, 'tr', rowClass ? rowClass(r) : null);
+      r.cells.forEach(c => {
+        const isObj = c != null && typeof c === 'object';
+        const td = add(row, 'td', isObj ? (c.cls || null) : null);
+        if (isObj && c.node) td.appendChild(c.node); else td.textContent = isObj ? (c.text == null ? '' : c.text) : (c == null ? '' : String(c));
+      });
+    });
+    return t;
+  }
+  function num(n, kind) { return el('span', 'num n-' + (kind || 'changed'), String(n)); }
+  const NAMES = { module_map: T('sec_module_map'), rules: T('sec_rules'), sequence: T('sec_sequence'), states: T('sec_states'), database: T('sec_database'), concurrency: T('sec_concurrency'), layout: T('sec_layout'), feature_parts: T('sec_feature_parts'), path_to_production: T('sec_path') };
+  const sections = [];
+  function section(parent, id, title) { const h = add(parent, 'h2', 'sec', title); h.id = id; sections.push([id, title]); }
+  const heading = T('plan') + ' ' + P.key + ' · ' + P.title;
+  document.title = heading;
+
+  add(root, 'p', 'cap', T('chat_caption'));
+  const chat = add(root, 'div', 'chat'); add(chat, 'div', 'who', T('chat_who')); chat.appendChild(document.createTextNode(P.chat_summary || ''));
+
+  const plan = add(root, 'div', 'plan');
+  add(plan, 'h1', null, heading);
+  const meta = add(plan, 'div', 'meta'); (P.chips || []).forEach(c => add(meta, 'span', 'chip', c)); if (P.status) add(meta, 'span', 'chip w', P.status);
+  const toc = add(plan, 'div', 'toc');
+  const legend = add(plan, 'div', 'legend');
+  [['#b7ebc4', 'legend_new'], ['#ffe7a3', 'legend_changed'], ['#e3e3e3', 'legend_reused'], ['#f7b4b4', 'legend_removed']].forEach(([c, k]) => { add(legend, 'span', null, T(k)).style.background = c; });
+
+  section(plan, 'f', T('sec_findings'));
+  const ul = add(plan, 'ul', 'f'); (P.findings || []).forEach(x => add(ul, 'li', null, (x.mark ? x.mark + ' ' : '') + x.text));
+
+  if (B.module_map) {
+    section(plan, 'map', T('sec_module_map')); howto(plan, 'howto_module_map');
+    diagram(plan, T('sec_module_map'), B.module_map.mermaid);
+    const ch = B.module_map.changes || [];
+    if (ch.length) { add(plan, 'h3', null, T('what_changes')); table(plan, ['', T('th_before'), T('th_after'), T('th_affected')], ch.map(c => ({ cells: [{ node: num(c.n, c.kind) }, c.before, c.after, c.affected] }))); }
+  }
+  if (B.rules) { section(plan, 'rules', T('sec_rules')); howto(plan, 'howto_rules'); diagram(plan, T('sec_rules'), B.rules.mermaid); }
+  if (B.sequence) { section(plan, 'seq', T('sec_sequence')); howto(plan, 'howto_sequence'); diagram(plan, T('sec_sequence'), B.sequence.mermaid); }
+  if (B.states) {
+    section(plan, 'states', T('sec_states')); howto(plan, 'howto_states');
+    diagram(plan, T('sec_states'), B.states.mermaid);
+    const label = { forbidden: T('forbidden'), no_arrow: T('no_arrow') };
+    table(plan, [T('th_arrow'), T('th_from_to'), T('th_cause')], (B.states.transitions || []).map(t => ({ kind: t.kind, cells: [label[t.kind] || t.code, t.from_to, t.cause] })), r => 'k-' + r.kind);
+  }
+  if (B.database) {
+    const D = B.database;
+    section(plan, 'db', T('sec_database')); howto(plan, 'howto_database');
+    add(plan, 'h3', null, T('db_map')); diagram(plan, T('sec_database') + ': ' + T('db_map'), D.map_mermaid);
+    add(plan, 'h3', null, T('db_before_after'));
+    (D.tables || []).forEach(t => {
+      add(plan, 'p', null, t.name + (t.status === 'new' ? T('table_new') : T('table_changed'))).style.fontWeight = '700';
+      table(plan, [T('th_column'), T('th_before'), T('th_after')], (t.columns || []).map(c => ({ kind: c.kind, cells: [c.name, c.before, c.after] })), r => 'k-' + r.kind);
+    });
+    add(plan, 'h3', null, T('db_steps')); const ol = add(plan, 'ol', 'steps'); (D.steps || []).forEach(s => add(ol, 'li', null, s));
+    add(plan, 'h3', null, T('db_production')); table(plan, [T('th_question'), T('th_answer')], (D.production || []).map(x => ({ cells: [x.q, x.a] })));
+    if (D.sql) { const det = add(plan, 'details', 'dg'); add(det, 'summary', null, T('db_sql')); add(det, 'pre', 'sql', D.sql); }
+  }
+  if (B.concurrency) {
+    const C = B.concurrency;
+    section(plan, 'conc', T('sec_concurrency')); howto(plan, 'howto_concurrency');
+    if (C.scenario) add(plan, 'p', null, T('scenario') + C.scenario).style.fontSize = '13.5px';
+    const cases = add(plan, 'div', 'cases');
+    (C.cases || []).forEach((c, i) => {
+      const box = add(cases, 'div'); add(box, 'h3', null, c.title); diagram(box, T('sec_concurrency') + ': ' + T('case') + ' ' + (i + 1), c.mermaid);
+      const det = add(box, 'details', 'dg'); add(det, 'summary', null, T('as_table'));
+      table(det, ['#'].concat(C.columns || T('conc_columns')), (c.rows || []).map(r => ({ cells: [r.n, { text: r.left, cls: 'v' }, { text: r.db, cls: 'db' }, { text: r.right, cls: 'b' }] })));
+      add(box, 'div', 'win', c.result);
+    });
+  }
+  if (B.layout) {
+    const L = B.layout;
+    const SIZES = CFG.sizes || [], THEMES = (CFG.themes && CFG.themes.mode !== 'none' && CFG.themes.values) || ['default'];
+    section(plan, 'layout', T('sec_layout')); howto(plan, 'howto_layout');
+    const ctrl = add(plan, 'div', 'ctrl');
+    const st = { s: (L.states[0] || {}).id, th: THEMES[0], sz: (SIZES[0] || {}).id, tg: '1' };
+    const themeLabel = v => (S['theme_' + v] == null ? v : S['theme_' + v]);
+    [
+      [T('state'), 's', L.states.map(x => [x.id, x.label])],
+      [T('theme'), 'th', THEMES.length > 1 ? THEMES.map(v => [v, themeLabel(v)]) : []],
+      [T('size'), 'sz', SIZES.map(z => [z.id, z.label])],
+      [T('tags'), 'tg', [['1', T('tags_on')], ['0', T('tags_off')]]],
+    ].forEach(([label, key, opts]) => {
+      if (!opts.length) return;
+      ctrl.appendChild(document.createTextNode(' ' + label + ': '));
+      opts.forEach(([v, t], i) => { if (i) ctrl.appendChild(document.createTextNode('|')); const a = add(ctrl, 'a', null, t); a.dataset.k = key; a.dataset.v = v; a.addEventListener('click', () => { st[key] = v; draw(); }); });
+    });
+    const shots = add(plan, 'div', 'shots');
+    function draw() {
+      const cur = L.states.find(x => x.id === st.s) || {};
+      const size = SIZES.find(z => z.id === st.sz) || {};
+      const suffix = cur.tags && st.tg === '1' ? '-tags' : '';
+      shots.className = 'shots' + (size.width && size.width < 700 ? ' phone' : ''); shots.textContent = '';
+      [[L.before || 'before', T('before_today'), ''], [cur.id, cur.label, suffix]].forEach(([id, label, sfx]) => {
+        const d = add(shots, 'div'); add(d, 'p', 'cap', label); const img = add(d, 'img'); img.alt = label; img.src = 'shots/' + id + '-' + st.sz + '-' + st.th + sfx + '.png';
+      });
+      ctrl.querySelectorAll('a').forEach(a => a.classList.toggle('on', st[a.dataset.k] === a.dataset.v));
+    }
+    draw();
+    if ((L.components || []).length) table(plan, ['', T('th_component'), T('th_status'), T('th_where'), T('th_detail'), T('th_used_by')], L.components.map(c => ({ cells: [{ node: num(c.n, c.kind) }, c.name, T('kind_' + c.kind), c.path, c.detail, c.used_by || ''] })));
+  }
+  const out = P.left_out || [];
+  if (out.length) add(plan, 'div', 'skip', T('left_out') + out.map(x => (NAMES[x.block] || x.block) + ' (' + x.reason + ')').join(' · '));
+
+  section(plan, 'req', T('sec_reqs'));
+  table(plan, ['#', T('th_req')], (P.requirements || []).map(r => ({ cells: [r.id, r.text] })));
+  table(plan, ['#', T('th_what'), T('th_files'), T('th_reqs'), T('th_test'), T('th_depends'), T('th_model')], (P.tasks || []).map(t => ({ cells: [t.id, t.what, t.files, t.reqs, t.test, t.depends, t.model] })));
+  if (P.parallel_note) add(plan, 'p', null, P.parallel_note).style.fontSize = '13.5px';
+
+  if (P.kind === 'feature') {
+    add(plan, 'div', 'part', T('feature_plan'));
+    section(plan, 'feat', T('sec_feature_parts')); howto(plan, 'howto_feature_parts');
+    diagram(plan, T('sec_feature_parts'), B.feature_parts.mermaid);
+    if (B.feature_parts.note) add(plan, 'p', null, B.feature_parts.note).style.fontSize = '13.5px';
+    section(plan, 'prod', T('sec_path')); howto(plan, 'howto_path');
+    diagram(plan, T('sec_path'), B.path_to_production.mermaid);
+  }
+
+  section(plan, 'q', T('sec_questions'));
+  const q = add(plan, 'ol', 'q'); (P.questions || []).forEach(x => { const li = add(q, 'li', null, x.text); li.value = x.n; add(li, 'span', 'rec', T('recommendation') + x.recommendation); });
+  add(plan, 'div', 'approve', T('approve'));
+
+  sections.forEach(([id, title]) => { const a = add(toc, 'a', null, title); a.href = '#' + id; });
+
+  // Each diagram is rendered on its own, so one syntax error does not hide the others.
+  const s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js';
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.dg.full .zoom').forEach(b => b.click()); });
+  s.onload = async function () {
+    const natural = { useMaxWidth: false };
+    window.mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'antiscript',
+      themeVariables: { fontSize: '16px' },
+      flowchart: natural, sequence: natural, state: natural, er: natural, class: natural });
+    for (let i = 0; i < MERMAID.length; i++) {
+      const m = MERMAID[i];
+      try {
+        const r = await window.mermaid.render('mmd' + i, m.src);
+        const holder = el('div'); holder.innerHTML = r.svg; m.node.replaceWith(holder);
+        const box = holder.parentNode, zoom = el('button', 'zoom', T('enlarge'));
+        zoom.type = 'button'; box.insertBefore(zoom, holder);
+        zoom.onclick = () => { const on = box.classList.toggle('full'); zoom.textContent = on ? T('close') : T('enlarge'); };
+      } catch (e) {
+        const stray = document.getElementById('dmmd' + i); if (stray) stray.remove();
+        m.node.replaceWith(el('div', 'mermaid-error', T('diagram_error') + m.name + '\n' + (e && e.message ? e.message : e)));
+      }
+    }
+    document.body.dataset.mermaidDone = '1';
+  };
+  s.onerror = function () {
+    MERMAID.forEach(m => m.node.replaceWith(el('div', 'mermaid-error', T('mermaid_offline') + m.name)));
+    document.body.dataset.mermaidDone = '1';
+  };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

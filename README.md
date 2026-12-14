@@ -36,6 +36,7 @@ A separate config directory per company keeps identity, memory, skills and crede
 | `interview.md` | Questions for what the code cannot answer, and what each answer changes |
 | `ideas/` | One idea per file: what, why, evidence, how to adapt, when not to use |
 | `blueprints/` | One file per piece `/start` may create |
+| `assets/` | Ready made tools `/start` copies into a skill and configures (`plan-visuals/`: plan page template, scripts and their tests) |
 | `bootstrap.sh`, `start-skill/` | The temporary installer and the `start` skill it writes |
 
 ## License

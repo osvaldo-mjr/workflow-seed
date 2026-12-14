@@ -10,7 +10,8 @@ Created only when: the project ships work that spans several PRs (phase 2 finds 
 
 - [feature-branch](../ideas/feature-branch.md), [docs-sync](../ideas/docs-sync.md)
 - [plan-before-code](../ideas/plan-before-code.md) (at the phase level), [progress-list](../ideas/progress-list.md)
-- [autonomous-mode](../ideas/autonomous-mode.md): checkpoint before the feature branch is created and before each handover
+- [visual-plans](../ideas/visual-plans.md) (when approved): the phase plan is a page with `kind: "feature"`, adding the parts in waves and the path to production; it uses the task skill's copy of the tools and reference
+- [autonomous-mode](../ideas/autonomous-mode.md): the run stops at the phase plan until the developer approves it; then checkpoints before the feature branch is created and before each handover
 
 ## Interview answers that change it
 
