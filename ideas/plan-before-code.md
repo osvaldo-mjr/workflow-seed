@@ -3,14 +3,15 @@
 ## What
 Before any code, show a plan in chat and wait for the developer's ok. The plan has, in order:
 - **Findings**, each with `file:line` and a confidence mark: confirmed (read in the code; for a dependency, name the installed version), inferred (say from what) or unknown (it becomes a question).
+- **Business**: the rules of the business folder the task touches, by id (`B12`), each with its cited line opened again; an area listed there as not studied is studied first. See [business-context](business-context.md).
 - **Reuse**: one line per piece the task needs, naming what already does it (`file:line`) and whether the task reuses it, or the search that found nothing. Any new file or function in the tasks says why the existing one does not fit.
-- **Requirements** `R1`, `R2`...: one testable line per acceptance criterion and per decision.
+- **Requirements** `R1`, `R2`...: one testable line per acceptance criterion and per decision, each naming where it comes from: a business rule, the task text or a decision of the developer. A requirement with no origin is unknown: it becomes a question and is not built. A rule the task adds or changes gets a task that updates the business folder.
 - **Tasks** as a table: number, what, files, requirements covered, test that proves them, dependency, model tier. Every requirement has a task whose test proves it. One line says what runs in parallel.
 - **Size** (small, medium, high risk) with its target in active time.
 - **Questions**, numbered, each with a recommendation.
 
 ## Why
-Code written before the plan is agreed gets rewritten when the developer corrects a premise. Unmarked findings mix guesses with facts, so a wrong guess gets built on. Without a reuse section, agents write a second version of a helper that already exists, and reviewers flag the duplicate later. Requirements that are not numbered cannot be traced to tests, so a path ships untested.
+Code written before the plan is agreed gets rewritten when the developer corrects a premise. Unmarked findings mix guesses with facts, so a wrong guess gets built on. Without a reuse section, agents write a second version of a helper that already exists, and reviewers flag the duplicate later. Requirements that are not numbered cannot be traced to tests, so a path ships untested. A requirement with no named origin is where an agent's plausible guess becomes product behavior.
 
 ## Evidence
 Reviewers repeatedly flagged new code that reimplemented an existing path (a second copy of an existing formula, a second validation helper); the reuse section made the search visible before coding. Inferred facts marked as such turned into precise questions instead of silent assumptions, and a third party's dashboard setting the outcome depended on was asked about before building rather than discovered after. With a size and time target in the plan, overruns became visible during the task instead of at the end.

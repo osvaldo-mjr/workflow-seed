@@ -5,6 +5,7 @@ One file per piece `/start` may create, each with Purpose, Ideas applied, Interv
 | Blueprint | Creates | Created when |
 |---|---|---|
 | [claude-md](claude-md.md) | the personal `CLAUDE.md` | always |
+| [business-context](business-context.md) | the business folder and `<prefix>-studying-business` | always, except a throwaway prototype |
 | [memory](memory.md) | the memory rules and the first memories | always |
 | [task-skill](task-skill.md) | `<prefix>-executing-task` | always |
 | [self-review-skill](self-review-skill.md) | `<prefix>-running-self-review` | always |

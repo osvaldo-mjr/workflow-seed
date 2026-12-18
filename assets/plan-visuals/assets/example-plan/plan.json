@@ -23,7 +23,11 @@
   },
   {
    "mark": "🟡",
-   "text": "The 3 day hold is inferred from the library rules page (docs/rules.md:12), not from code."
+   "text": "Business: B13, a reserved copy is held 3 days (the business folder marks it inferred: docs/rules.md:12 says it, no code found)."
+  },
+  {
+   "mark": "🟢",
+   "text": "Business: B12, a reader holds at most 5 loans (src/loans/limits.ts:9, line opened again); reservations do not count as loans."
   },
   {
    "mark": "🔴",
@@ -264,23 +268,23 @@
  "requirements": [
   {
    "id": "R1",
-   "text": "A reader who is not signed in sees 'Sign in to reserve this book' and nothing is saved."
+   "text": "A reader who is not signed in sees 'Sign in to reserve this book' and nothing is saved. (task)"
   },
   {
    "id": "R2",
-   "text": "A reader with an active reservation sees 'You already have a book on hold'."
+   "text": "A reader with an active reservation sees 'You already have a book on hold'. (question 1)"
   },
   {
    "id": "R3",
-   "text": "When the last copy is taken between page load and the lock, the reader sees 'Someone reserved the last copy a moment ago'."
+   "text": "When the last copy is taken between page load and the lock, the reader sees 'Someone reserved the last copy a moment ago'. (task)"
   },
   {
    "id": "R4",
-   "text": "A successful reservation holds the copy 3 days and shows 'Reserved until {date}'."
+   "text": "A successful reservation holds the copy 3 days and shows 'Reserved until {date}'. (B13, question 2 if it changes)"
   },
   {
    "id": "R5",
-   "text": "An active reservation past its hold end becomes expired within one hour."
+   "text": "An active reservation past its hold end becomes expired within one hour. (developer's decision)"
   }
  ],
  "tasks": [

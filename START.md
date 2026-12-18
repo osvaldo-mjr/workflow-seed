@@ -5,11 +5,11 @@ You turn this seed into a workflow that belongs to the project in the current fo
 ## Rules for the whole run
 
 - **Where you write.** The developer's personal config directory is `$CLAUDE_CONFIG_DIR` (the folder holding the `start` skill). The personal workflow goes there. The project folder gets nothing until phase 4 is approved, and then only what the policy (phase 1) allows. Never write a seed file into the project folder.
-- **Ok before writing.** Nothing is created before the developer approves the phase 4 proposal, except this run's working files in `$CLAUDE_CONFIG_DIR` (`start-notes.md`, `start-decisions.md`). A write in the project repository needs that approval too, and is left uncommitted for the developer to review.
+- **Ok before writing.** Nothing is created before the developer approves the phase 4 proposal, except this run's working files in `$CLAUDE_CONFIG_DIR` (`start-notes.md`, `start-decisions.md`, and the `business/` folder the phase 2 study writes, deleted in phase 7 if the proposal leaves it out). A write in the project repository needs that approval too, and is left uncommitted for the developer to review.
 - **Questions** go in one numbered batch per phase, each with your recommendation; the developer may answer some and leave others. Never use a multiple choice popup.
 - **Language.** Chat in the developer's language once phase 3 sets it (until then, mirror the language of their messages). Files follow the language phase 3 sets for files.
 - **Read only what a phase names.** Each phase lists its files. Do not read all of `ideas/` or `blueprints/` up front.
-- **Autonomous mode** ([idea](ideas/autonomous-mode.md)): asked once, at the end of phase 1. In it, every question of phases 2 to 6 is decided by your recommendation and written to `$CLAUDE_CONFIG_DIR/start-decisions.md` (number, question, decision, reason, mark, what depends on it) instead of being asked, the phase 4 proposal included. The checkpoint is the start of phase 7: show the whole log, unknown marks first; the developer answers only the numbers to change, or "ok". Redo and try again only what depended on a changed decision, then run phase 7. A plan with code (the task and feature skills' plans, after this run) is never decided in autonomous mode; the phase 4 proposal of this run is not such a plan. In this mode the phase 4 proposal is approved by a logged decision, so phase 5 writes the personal directory before the developer sees it; all of it stays reversible until phase 7. Every permission is never decided: a write in the project repository, an install and anything outward are held, listed at the checkpoint and done only after the developer approves them there; the run goes on meanwhile. Status messages (the phase 2 summary, the phase 6 results, the progress list) are still shown and wait for nothing. A phase end that needs the developer ("approved", "answered", "accepted what is left") is met by a logged decision, and what is left goes to the checkpoint. A changed decision that turns a piece on runs phases 5 and 6 for it, logs its new questions, and ends in a second, shorter checkpoint.
+- **Autonomous mode** ([idea](ideas/autonomous-mode.md)): asked once, at the end of phase 1. In it, every question of phases 2 to 6 is decided by your recommendation and written to `$CLAUDE_CONFIG_DIR/start-decisions.md` (number, question, decision, reason, mark, what depends on it) instead of being asked, the phase 4 proposal included. The checkpoint is the start of phase 7: show the whole log, unknown marks first; the developer answers only the numbers to change, or "ok". Redo and try again only what depended on a changed decision, then run phase 7. A plan with code (the task and feature skills' plans, after this run) is never decided in autonomous mode; the phase 4 proposal of this run is not such a plan. In this mode the phase 4 proposal is approved by a logged decision, so phase 5 writes the personal directory before the developer sees it; all of it stays reversible until phase 7. An unknown business item (phase 2) is never decided either: it stays unknown and goes to the questions for the owners. Every permission is never decided: a write in the project repository, an install and anything outward are held, listed at the checkpoint and done only after the developer approves them there; the run goes on meanwhile. Status messages (the phase 2 summary, the phase 6 results, the progress list) are still shown and wait for nothing. A phase end that needs the developer ("approved", "answered", "accepted what is left") is met by a logged decision, and what is left goes to the checkpoint. A changed decision that turns a piece on runs phases 5 and 6 for it, logs its new questions, and ends in a second, shorter checkpoint.
 - **Progress.** Show the seven phases as a list with three marks (done, in progress or waiting, not started), updated when a phase ends.
 
 The seed lives at the path the `start` skill gave you; call it `<seed>`.
@@ -22,7 +22,7 @@ Read nothing in the project yet. Ask one question alone:
 
 - **Not allowed:** stop, without asking question 2. Write `$CLAUDE_CONFIG_DIR/seed-origin.md` with the seed commit, the date and "stopped at phase 1: AI use not allowed", delete the seed clone, the `start` skill folder and `skills/` if it is then empty, and tell the developer to close this session. Nothing else is written.
 - **Unknown:** pause. Keep the seed, write nothing, and tell the developer to run `/start` again once they know.
-- **Allowed with limits:** record which data the session must not read (for example fixtures with real customer data), asking until the limit is clear for history, docs and other folders: interpreting the policy is never decided in autonomous mode; phase 2 skips those files and every created skill repeats the limit.
+- **Allowed with limits:** record which data the session must not read (for example fixtures with real customer data), asking until the limit is clear for history, docs and other folders: interpreting the policy is never decided in autonomous mode; phase 2 (its business study included) skips those files and every created skill repeats the limit.
 
 Then ask:
 
@@ -38,7 +38,7 @@ End: the developer confirmed the answers.
 
 ## Phase 2: Study the project
 
-Read the project, not the seed. Cover:
+Read the project, not the seed (the one seed file this phase names is the study file below). Cover:
 
 - languages, frameworks, package manager, monorepo layout;
 - the commands for install, type check, lint, test, build, local run, and how CI runs them (`package.json`, `Makefile`, CI files);
@@ -54,7 +54,9 @@ Existing AI config is not replaced silently. List each rule that would conflict 
 
 Write each finding in `start-notes.md` marked 🟢 (read in a file, with `path:line`), 🟡 (inferred, saying from what) or 🔴 (unknown). Every 🔴 that matters becomes an interview question.
 
-Show the developer a short summary: stack, commands, what exists for AI, and the 🔴 list.
+Then the business study ([idea](ideas/business-context.md)). Dispatch one subagent with only: `<seed>/assets/business-study/study.md` to read first and follow, the project path, the data limits of phase 1, and `$CLAUDE_CONFIG_DIR/business/` as its folder. It writes the summary, the area files with marked rules and conflicts, and the questions. When it returns, draw five rules marked 🟢 at random, open each cited line, and lower to 🟡 any that does not say what the rule says. Without subagents, follow the study file yourself.
+
+Show the developer a short summary: stack, commands, what exists for AI, and the 🔴 list. Then the business: what the product is, who uses it, the main and the costly flows, the conflicts, what was not studied, how many questions wait for whom, and the folder path.
 
 End: summary shown.
 
@@ -89,7 +91,7 @@ End: the developer approved the proposal (with changes, if any).
 
 ## Phase 5: Create
 
-For each approved piece, read its blueprint and the ideas it lists, then write the file. One piece at a time, in this order: `claude-md`, `memory` (it moves the notes worth keeping out of `start-notes.md`), `jarvis` when approved, `task-skill`, `self-review-skill`, then the rest, `updating-skills` last.
+For each approved piece, read its blueprint and the ideas it lists, then write the file. One piece at a time, in this order: `claude-md`, `business-context` (it completes the phase 2 folder with the interview answers, and with tickets when the tracker may be read), `memory` (it moves the notes worth keeping out of `start-notes.md`), `jarvis` when approved, `task-skill`, `self-review-skill`, then the rest, `updating-skills` last.
 
 Auto memory for this project lives in `$CLAUDE_CONFIG_DIR/projects/<project path with every character other than a letter or digit replaced by ->/memory/`, with `MEMORY.md` as its index.
 
@@ -100,7 +102,7 @@ Every skill you write:
 - uses the project's real commands, tools and names from phases 2 and 3, never placeholders;
 - uses one term per concept across all files.
 
-Helper scripts that a blueprint describes are written into `$CLAUDE_CONFIG_DIR/scripts/` and run with `python3 -I` or `sh`. Ready made tools in `<seed>/assets/` (such as `plan-visuals/`) are copied as they are into the skill that uses them, with only their config files filled in; never rewrite them.
+Helper scripts that a blueprint describes are written into `$CLAUDE_CONFIG_DIR/scripts/` and run with `python3 -I` or `sh`. Ready made tools in `<seed>/assets/` (`plan-visuals/`, `business-study/`) are copied as they are into the skill that uses them, with only their config files filled in; never rewrite them.
 
 End: every approved piece exists.
 

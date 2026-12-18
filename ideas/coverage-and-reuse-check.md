@@ -4,6 +4,7 @@
 Once per self review pass, on the whole branch:
 - Map each approved requirement (`R1`, `R2` from the plan, or the task's acceptance criteria numbered in order) to a test on every path that applies it: each caller, server and client, each save path. A path with no test is a bug. A requirement only a real session can show maps to a manual test step.
 - Flag each hunk that adds behavior no requirement asks for and the plan does not list. Updated call sites and tests that pin existing behavior are not scope.
+- With a business folder ([business-context](business-context.md)): each hunk that enforces a business rule points to a rule id or to an approved requirement; one with neither is an invented rule. A hunk that contradicts a rule is a finding. New names and interface texts use the glossary's terms. A rule the branch adds or changes is already updated in the folder.
 - For every function, component, hook, constant, query and test helper the branch adds, search the repository for one with the same purpose (name variants, the key literal, the formula). List each search and its result, so an empty search is visible.
 
 ## Why

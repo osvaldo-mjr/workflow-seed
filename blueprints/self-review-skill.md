@@ -20,7 +20,7 @@ SKILL.md:
 
 1. Scope: the base branch, the full diff, read each touched function whole with its callers.
 2. The questions per changed function: what happens the second time, does every path apply the rule, boundary values, can each test fail for its own defect, is every comment true. Adapt the examples to this codebase.
-3. Coverage and reuse, once per pass.
+3. Coverage, reuse and business rules, once per pass: the business folder's path, and that behavior with no rule id or requirement behind it is reported as an invented rule.
 4. The catalog: `references/index.md` (one line per category) and category files; load only what applies.
 5. Verification: run focused tests, mutate each guard and see red, restore.
 6. Findings: each fixed, disproved with `file:line`, accepted with a reason, or a follow up; pass limit and push gate.
@@ -36,4 +36,4 @@ SKILL.md under 120 lines; categories in references, any size, indexed.
 
 ## Try it
 
-Run one pass on a recently merged PR (read only, no mutation of the main checkout). It reports findings with `file:line` and the coverage table.
+Run one pass on a recently merged PR (read only, no mutation of the main checkout). It reports findings with `file:line`, the coverage table, and each business rule the diff enforces with its id.

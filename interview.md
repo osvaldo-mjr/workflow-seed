@@ -71,3 +71,9 @@ Asked in `START.md` phase 1, before anything else. Not repeated here.
 12. Asked when the task skill will be created. In which language do you read plans? Where may plan pages live (a folder outside the repository)? Which screen sizes matter? How does the app switch theme (local storage key, query parameter, none)? Its local URL, and how to sign in for screenshots (a test account and the path of a file with its password, never the password itself)? Is there, or may there be, a development only showcase route that renders the real components with fixture data? Where is Playwright (a package.json that has it)? How do you open local files (a plain path, or a Windows path for a WSL file)?
     Changes: `plan-config.json` and the strings file of the task skill; without a showcase the layout block is always left out with that reason.
     Default: plans in the chat language; desktop 1280, phone 390 and 375x667; layout left out until a showcase exists; Playwright installed only with the developer's ok.
+
+## Business
+
+13. Asked after showing the business summary of phase 2; the developer is not asked to describe the business. What in the summary is wrong? For each unknown: do you know the answer, or does it go to an owner (and which)? Which flows cost most when they break (money, legal exposure, a customer)?
+    Changes: the marks and sources in the business folder (an answer is recorded as said by the developer's role, with the date); who each question in `questions.md` goes to; the order of rules in each area.
+    Default: "I do not know" is a full answer: the item stays unknown and its question moves to the owner's list. The costly flows default to the ones the study found.

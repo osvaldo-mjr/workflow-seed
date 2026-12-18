@@ -14,6 +14,7 @@ A skill named `jarvis` (no prefix) that keeps track of what is waiting on whom: 
 ## Interview answers that change it
 
 - People: who questions go to; who approves proposals.
+- Business: each question for an owner in the business folder's `questions.md` becomes a question record, with the rule it unblocks; an answer goes back into the folder through the business skill.
 - Chat: with a `chat-skill`, jarvis checks threads for answers; without it, the developer pastes answers.
 - Tracker: proposals become tracker items when approved; records may later move into the tracker.
 - Work log: with client reporting, closing the day calls the daily text.

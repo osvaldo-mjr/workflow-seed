@@ -6,6 +6,7 @@ One task from the tracker, from reading it to merged: plan, delegated coding, re
 
 ## Ideas applied
 
+- [business-context](../ideas/business-context.md): the plan reads the business folder first and every requirement names its origin
 - [ownership-check](../ideas/ownership-check.md), [plan-before-code](../ideas/plan-before-code.md), [visual-plans](../ideas/visual-plans.md) (when approved: the plan of step 4 is the page)
 - [delegate-and-review](../ideas/delegate-and-review.md), [gates-by-exit-code](../ideas/gates-by-exit-code.md)
 - [two-push-draft-pr](../ideas/two-push-draft-pr.md), [bounded-self-review](../ideas/bounded-self-review.md)
@@ -28,7 +29,7 @@ SKILL.md:
 
 1. One paragraph: one task, one branch, one PR; what the skill does on its own and what stays the developer's.
 2. Input and task key (tracker item formats).
-3. Steps, numbered: read and check ownership; check identity and clean tree; branch; plan (shape in `references/plan-example.md`); delegate; review each task; gates; self review; commit; first push and draft PR; manual test; final push; reviews; after the merge.
+3. Steps, numbered: read and check ownership; check identity and clean tree; branch; plan (read `business/README.md` and the touched area, open the cited lines of the rules used, call the business skill for an area not studied; shape in `references/plan-example.md`); delegate; review each task; gates; self review; commit; first push and draft PR; manual test; final push; reviews; after the merge.
 4. Commit message format (from the repository's history).
 5. Stop and report: the conditions that end the run early.
 
@@ -42,4 +43,4 @@ SKILL.md under 150 lines; each reference under 120.
 
 ## Try it
 
-Pick a small real open task. Run the skill up to the plan only (no branch, no code, no tracker write). The plan has marked findings, a reuse section, numbered requirements, a task table with a test per requirement, and numbered questions. With visual plans: `python3 -I scripts/test_render_plan.py` and `node scripts/test_showcase_shots.mjs` pass, the plan renders with exit 0, and `check_plan_page.mjs` prints `mermaid_errors=0` (it needs Playwright and the network; without them, report the check as not run).
+Pick a small real open task. Run the skill up to the plan only (no branch, no code, no tracker write). The plan has marked findings, the business rules touched by id, a reuse section, numbered requirements each with its origin, a task table with a test per requirement, and numbered questions. With visual plans: `python3 -I scripts/test_render_plan.py` and `node scripts/test_showcase_shots.mjs` pass, the plan renders with exit 0, and `check_plan_page.mjs` prints `mermaid_errors=0` (it needs Playwright and the network; without them, report the check as not run).
