@@ -13,7 +13,7 @@ Reviewers flagged doc sentences made false by the change itself (a description s
 - Name where docs live: README, a docs folder, an architecture or decision record folder, a glossary, the agent rules file.
 - When the project has a glossary, use its terms in the list and add any new term the feature introduces.
 - A small task does the same check in its self review ("is every comment and doc sentence true after the merge?").
-- The business folder is part of the sync: a rule the task changed is updated there in the same task, with its new line, and so is a row of `quality.md` when the task adds, removes or changes a gate or a practice. It lives in the personal directory, so the pull request does not carry it.
+- The business folder is part of the sync: a rule the task changed is updated there in the same task, with its new line, and so is a row of `quality.md` when the task adds, removes or changes a gate or a practice, and a row of `reuse.md` (with its catalog entry) when it adds, changes or removes a shared piece. It lives in the personal directory, so the pull request does not carry it.
 - When the team keeps docs outside the repository (a wiki), list the pages to update in the pull request body instead.
 
 ## When not to use

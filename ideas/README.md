@@ -23,6 +23,7 @@ One idea per file, each with What, Why, Evidence, How to adapt and When not to u
 - [Gates judged by exit code](gates-by-exit-code.md): type check, lint, build and tests pass or fail by exit code under a timeout.
 - [Draft pull request in two pushes](two-push-draft-pr.md): an early draft for the developer's review, the final push after the self review and the manual test.
 - [Bounded self review](bounded-self-review.md): at most two full passes, diff only reviews after that, scope frozen once the plan is approved.
+- [Reuse inventory and a component catalog](reuse-inventory-and-catalog.md): the agent studies the shared components, kits, duplicates and styles, builds a local development only catalog when the project has none, and every plan says per piece whether it reuses, adapts or creates.
 - [Plan check at the end of a task](plan-check.md): a reviewer on the cheapest model compares the diff with the approved plan item by item and says what was done, what was not and what changed; the main session confirms it and every change reaches the developer.
 - [Coverage and reuse check](coverage-and-reuse-check.md): each requirement has a test on every path; every new function or constant is searched for an existing one; behavior with no business rule or requirement behind it is an invented rule; each quality requirement has its proof and no new code falls below the baseline.
 - [Scripted manual test, run headless](headless-manual-test.md): a written script run by a subagent in a headless browser before the final push.

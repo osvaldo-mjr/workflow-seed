@@ -26,7 +26,7 @@ SKILL.md:
 
 1. What it does and what it never does.
 2. The feature state file (`state.md` in a work folder): parts with branch, PR, state; migrations; items to fix before the final PR; open questions.
-3. Steps: plan the phase; hand over a part (a brief file the part session reads first); follow the part; after a part merges; bring the main branch in; the final step (with the docs sync, and the plan check of the feature branch against the phase plan, using the task skill's `references/plan-check.md`: each part delivered, what moved between parts, what the phase plan left out).
+3. Steps: plan the phase; hand over a part (a brief file the part session reads first); follow the part; after a part merges; bring the main branch in (then the check of the shared component folders, through the business skill); the final step (with the docs sync, and the plan check of the feature branch against the phase plan, using the task skill's `references/plan-check.md`: each part delivered, what moved between parts, what the phase plan left out).
 
 The task skill gets a reference `feature-branch.md` with what changes for a part and for the final PR.
 

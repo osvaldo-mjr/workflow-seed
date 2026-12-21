@@ -13,6 +13,7 @@ One file per piece `/start` may create, each with Purpose, Ideas applied, Interv
 | [jarvis](jarvis.md) | `jarvis` and its records script | the developer asks questions of other people or has follow ups to track; a solo project may use a plain `follow-ups.md` instead |
 | [agents-md](agents-md.md) | `AGENTS.md` in the project repository | the policy allows AI rules in the repository |
 | [feature-skill](feature-skill.md) | `<prefix>-executing-feature` | phase 2 found work merged through long lived branches, or the developer says features span several PRs |
+| [component-catalog](component-catalog.md) | a local, development only catalog of the shared components, and the draft of the text that offers it to the team | the project has an interface, the reuse study found no catalog of components, and the developer approves a write in the project |
 | [manual-test-skill](manual-test-skill.md) | `<prefix>-running-manual-tests` | the project has a UI or an API that runs locally |
 | [work-log](work-log.md) | the work log script and `<prefix>-writing-client-text` | the developer reports work to a client |
 | [chat-skill](chat-skill.md) | `<prefix>-answering-chat` | the session may read or draft for the team chat and can reach it |

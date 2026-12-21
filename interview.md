@@ -83,3 +83,9 @@ Asked in `START.md` phase 1, before anything else. Not repeated here.
 14. Asked after showing the quality baseline of phase 2. What in it is wrong? Which of the ten categories weigh most in this product, and which does it not have (accessibility with no interface, legal for an internal tool)? Which targets do you already know (supported browsers and devices, the smallest screen, how slow is too slow, how long data is kept, what a contract or the law requires)? Does a red check block a merge?
     Changes: the rows and marks of `quality.md` (an answer is recorded as said by the developer's role, with the date); a category switched off is one line there with the reason, and the plan's quality section skips it; the categories that weigh most come first when a plan has more hazards than it keeps; who each quality question goes to.
     Default: "I do not know" is a full answer: the target stays "nobody decided", its question moves to the owner's list, and until it is answered a plan uses "same as the neighboring code". No category is switched off unless the project cannot have it.
+
+## Reuse
+
+15. Asked after showing the reuse inventory of phase 2, only when the project has an interface. What in it is wrong? For each duplicate: which one is the standard, or who decides? Which folder is the place for new shared components? When no catalog was found: may one be built on your machine, hidden from version control, and do you mean to offer it to the team later?
+    Changes: the duplicate rows of `reuse.md` (an answer is recorded as said by the developer's role, with the date); whether the `component-catalog` piece is proposed; where a plan puts a created piece.
+    Default: "I do not know" is a full answer: the duplicate stays open, its question moves to the owner's list, and until then a plan uses the piece the neighboring screens use. With no answer on the catalog, none is built and the plan page leaves its layout block out.
