@@ -15,14 +15,15 @@ One idea per file, each with What, Why, Evidence, How to adapt and When not to u
 ## Task and feature flow
 
 - [Business context, studied from the project](business-context.md): the agent studies the business from code, tests and docs, writes marked rules and the questions for the owners; plans and self reviews check against it.
+- [Quality baseline and the quality pass of a plan](quality-baseline.md): the agent studies what the project already practices beyond features, and each plan says per category whether it applies, what it does as its neighbors do, and which hazards become requirements with a proof.
 - [Ownership check before starting](ownership-check.md): confirm nobody else has the task before any branch or code.
-- [Plan before code](plan-before-code.md): marked findings, the business rules touched, a reuse section, numbered testable requirements with their origin, a task table with model tiers, a size and numbered questions, then wait for the ok.
+- [Plan before code](plan-before-code.md): marked findings, the business rules touched, a reuse section, a quality section, numbered testable requirements with their origin, a task table with model tiers, a size and numbered questions, then wait for the ok.
 - [Visual plans](visual-plans.md): the plan is a local page from a template plus `plan.json`; diagrams only when triggered, every skipped block with a reason, screens from the real components; the agent never approves it.
 - [Delegate the coding, review every diff yourself](delegate-and-review.md): subagents write code at the cheapest model tier that fits; the main session reviews, reverts each fix to see its test go red, and owns every commit.
 - [Gates judged by exit code](gates-by-exit-code.md): type check, lint, build and tests pass or fail by exit code under a timeout.
 - [Draft pull request in two pushes](two-push-draft-pr.md): an early draft for the developer's review, the final push after the self review and the manual test.
 - [Bounded self review](bounded-self-review.md): at most two full passes, diff only reviews after that, scope frozen once the plan is approved.
-- [Coverage and reuse check](coverage-and-reuse-check.md): each requirement has a test on every path; every new function or constant is searched for an existing one; behavior with no business rule or requirement behind it is an invented rule.
+- [Coverage and reuse check](coverage-and-reuse-check.md): each requirement has a test on every path; every new function or constant is searched for an existing one; behavior with no business rule or requirement behind it is an invented rule; each quality requirement has its proof and no new code falls below the baseline.
 - [Scripted manual test, run headless](headless-manual-test.md): a written script run by a subagent in a headless browser before the final push.
 - [Feature branch with a coordinating session](feature-branch.md): one PR per part into a feature branch, then one final PR; the coordinator never writes code.
 - [Docs sync at the end of a feature](docs-sync.md): the docs and the glossary absorb what the feature changed.

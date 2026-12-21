@@ -30,6 +30,18 @@
    "text": "Business: B12, a reader holds at most 5 loans (src/loans/limits.ts:9, line opened again); reservations do not count as loans."
   },
   {
+   "mark": "🟢",
+   "text": "Quality: applies to Security (a new action writes a reader's data), Reliability (two readers at once, the hourly job), Accessibility and Mobile (a new button and three messages), Texts (the messages and the date). Does not apply to Performance (no list, one row read by its key), Compatibility (a new table, nothing stored changes shape) or Legal (no consent, nothing kept beyond the reservation)."
+  },
+  {
+   "mark": "🟢",
+   "text": "Quality, same as neighbors: the sign in check of src/loans/checkout.ts:14 (N3, the access tests of gate G2); the shared Button with its label (N21, lint gate G1); the date through formatDate (N40)."
+  },
+  {
+   "mark": "🔴",
+   "text": "Quality: no smallest screen is written anywhere (N27, nobody decided); the plan uses 375 by 667, the smallest size the end to end tests run at (question 4)."
+  },
+  {
    "mark": "🔴",
    "text": "Whether a reader may hold more than one reservation at a time: only the library staff know (question 1)."
   }
@@ -276,7 +288,7 @@
   },
   {
    "id": "R3",
-   "text": "When the last copy is taken between page load and the lock, the reader sees 'Someone reserved the last copy a moment ago'. (task)"
+   "text": "When the last copy is taken between page load and the lock, the reader sees 'Someone reserved the last copy a moment ago'. (task; Reliability, hazard 2, origin N12, proof: the two concurrent calls of T2)"
   },
   {
    "id": "R4",
@@ -285,6 +297,10 @@
   {
    "id": "R5",
    "text": "An active reservation past its hold end becomes expired within one hour. (developer's decision)"
+  },
+  {
+   "id": "R6",
+   "text": "At 375 by 667, with the longest refusal message shown, the Reserve button and the message are both in view without scrolling. (Mobile, hazard 8, origin N27 and question 4, proof: manual step at that size)"
   }
  ],
  "tasks": [
@@ -319,8 +335,8 @@
    "id": "T4",
    "what": "Reserve button on the book page; loans refuse a held copy",
    "files": "src/pages/book.tsx, src/loans/checkout.ts",
-   "reqs": "R1, R2, R4",
-   "test": "Page test per state; checkout test with a held copy",
+   "reqs": "R1, R2, R4, R6",
+   "test": "Page test per state; checkout test with a held copy; manual test step at 375 by 667 with each message",
    "depends": "T2",
    "model": "medium"
   }
@@ -341,6 +357,11 @@
    "n": 3,
    "text": "Should the reader get an email when a reservation expires?",
    "recommendation": "Not in this task; a follow up if staff ask for it."
+  },
+  {
+   "n": 4,
+   "text": "Is 375 by 667 the smallest screen this page must work on?",
+   "recommendation": "Yes: it is the smallest size the project's own tests use."
   }
  ]
 }

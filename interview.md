@@ -77,3 +77,9 @@ Asked in `START.md` phase 1, before anything else. Not repeated here.
 13. Asked after showing the business summary of phase 2; the developer is not asked to describe the business. What in the summary is wrong? For each unknown: do you know the answer, or does it go to an owner (and which)? Which flows cost most when they break (money, legal exposure, a customer)?
     Changes: the marks and sources in the business folder (an answer is recorded as said by the developer's role, with the date); who each question in `questions.md` goes to; the order of rules in each area.
     Default: "I do not know" is a full answer: the item stays unknown and its question moves to the owner's list. The costly flows default to the ones the study found.
+
+## Quality
+
+14. Asked after showing the quality baseline of phase 2. What in it is wrong? Which of the ten categories weigh most in this product, and which does it not have (accessibility with no interface, legal for an internal tool)? Which targets do you already know (supported browsers and devices, the smallest screen, how slow is too slow, how long data is kept, what a contract or the law requires)? Does a red check block a merge?
+    Changes: the rows and marks of `quality.md` (an answer is recorded as said by the developer's role, with the date); a category switched off is one line there with the reason, and the plan's quality section skips it; the categories that weigh most come first when a plan has more hazards than it keeps; who each quality question goes to.
+    Default: "I do not know" is a full answer: the target stays "nobody decided", its question moves to the owner's list, and until it is answered a plan uses "same as the neighboring code". No category is switched off unless the project cannot have it.

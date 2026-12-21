@@ -9,6 +9,7 @@ Created only when: the project has a UI or a public API to exercise, and phase 2
 ## Ideas applied
 
 - [headless-manual-test](../ideas/headless-manual-test.md), [production-untouched](../ideas/production-untouched.md)
+- [quality-baseline](../ideas/quality-baseline.md): every quality requirement whose proof is a manual step gets its step
 - [visual-plans](../ideas/visual-plans.md) (when approved): each approved layout state gets a step that reaches it in the real app and checks, by role and exact text, that every tagged component is present, visible and in the approved order; then one image pair per screen (the smallest phone size, tallest state) is compared for layout, not data
 
 ## Interview answers that change it
@@ -26,7 +27,7 @@ SKILL.md:
 4. Paths it never takes (production, real emails, real payments, outside providers outside a sandbox): those go to the developer.
 5. Result file and the reply format.
 
-`references/script-format.md`: header (branch, commit), setup, steps with expected text, regressions, the paths left to the developer.
+`references/script-format.md`: header (branch, commit), setup, steps with expected text, regressions, the paths left to the developer. A quality requirement proved by a manual step is a step of its own that names the requirement: the screen size and the tallest state, the keys pressed, what is clicked while a request runs, and what must stay in view.
 
 ## Size limit
 

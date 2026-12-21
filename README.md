@@ -5,10 +5,10 @@ Ideas for working with an AI coding agent (Claude Code) that proved themselves i
 This is not a skill pack. Nothing here is installed as is. When you run `/start` in a new project, the session:
 
 1. asks about the company's AI usage and knowledge sharing policy, and stops if AI use is not allowed;
-2. studies the project (stack, commands, docs, conventions, history) and its business (who uses it, main flows, domain rules), each item marked as read, inferred or unknown, with the questions to take to the owners;
+2. studies the project (stack, commands, docs, conventions, history) its business (who uses it, main flows, domain rules) and its quality baseline (the gates and what the code already practices in security, performance, reliability, accessibility and six more categories), each item marked as read, inferred or unknown, with the questions to take to the owners;
 3. interviews you about what the code cannot tell (chat tool, task tracker, monitoring, code review, deploy model, languages, the project's initials);
 4. proposes the files it will create and where, and waits for your ok;
-5. creates your CLAUDE.md, the business folder the agent reads before every plan, memory organization, a project manager skill (`jarvis`) and the skills that fit (task, feature, self review, manual test and others), named with the project's initials;
+5. creates your CLAUDE.md, the business folder (with the quality baseline) the agent reads before every plan, memory organization, a project manager skill (`jarvis`) and the skills that fit (task, feature, self review, manual test and others), named with the project's initials;
 6. tries each one on a real task of the project;
 7. deletes everything it downloaded and leaves a small `seed-origin.md` saying which ideas it applied.
 
@@ -36,7 +36,7 @@ A separate config directory per company keeps identity, memory, skills and crede
 | `interview.md` | Questions for what the code cannot answer, and what each answer changes |
 | `ideas/` | One idea per file: what, why, evidence, how to adapt, when not to use |
 | `blueprints/` | One file per piece `/start` may create |
-| `assets/` | Ready made tools `/start` copies into a skill and configures (`plan-visuals/`: plan page template, scripts and their tests; `business-study/`: the study text) |
+| `assets/` | Ready made tools `/start` copies into a skill and configures (`plan-visuals/`: plan page template, scripts and their tests; `business-study/`: the study text; `quality-study/`: the quality study text and the quality pass of a plan) |
 | `bootstrap.sh`, `start-skill/` | The temporary installer and the `start` skill it writes |
 
 ## License
