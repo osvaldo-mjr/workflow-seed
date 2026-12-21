@@ -104,7 +104,7 @@ Every skill you write:
 - uses the project's real commands, tools and names from phases 2 and 3, never placeholders;
 - uses one term per concept across all files.
 
-Helper scripts that a blueprint describes are written into `$CLAUDE_CONFIG_DIR/scripts/` and run with `python3 -I` or `sh`. Ready made tools in `<seed>/assets/` (`plan-visuals/`, `business-study/`, `quality-study/`) are copied as they are into the skill that uses them, with only their config files filled in; never rewrite them.
+Helper scripts that a blueprint describes are written into `$CLAUDE_CONFIG_DIR/scripts/` and run with `python3 -I` or `sh`. Ready made tools in `<seed>/assets/` (`plan-visuals/`, `business-study/`, `quality-study/`, `plan-check/`) are copied as they are into the skill that uses them, with only their config files filled in; never rewrite them.
 
 End: every approved piece exists.
 

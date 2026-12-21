@@ -10,6 +10,7 @@ Created only when: the project ships work that spans several PRs (phase 2 finds 
 
 - [feature-branch](../ideas/feature-branch.md), [docs-sync](../ideas/docs-sync.md)
 - [plan-before-code](../ideas/plan-before-code.md) (at the phase level), [progress-list](../ideas/progress-list.md)
+- [plan-check](../ideas/plan-check.md): each part runs it in its own task session; the final step runs it on the feature branch against the phase plan
 - [visual-plans](../ideas/visual-plans.md) (when approved): the phase plan is a page with `kind: "feature"`, adding the parts in waves and the path to production; it uses the task skill's copy of the tools and reference
 - [autonomous-mode](../ideas/autonomous-mode.md): the run stops at the phase plan until the developer approves it; then checkpoints before the feature branch is created and before each handover
 
@@ -25,7 +26,7 @@ SKILL.md:
 
 1. What it does and what it never does.
 2. The feature state file (`state.md` in a work folder): parts with branch, PR, state; migrations; items to fix before the final PR; open questions.
-3. Steps: plan the phase; hand over a part (a brief file the part session reads first); follow the part; after a part merges; bring the main branch in; the final step (with the docs sync).
+3. Steps: plan the phase; hand over a part (a brief file the part session reads first); follow the part; after a part merges; bring the main branch in; the final step (with the docs sync, and the plan check of the feature branch against the phase plan, using the task skill's `references/plan-check.md`: each part delivered, what moved between parts, what the phase plan left out).
 
 The task skill gets a reference `feature-branch.md` with what changes for a part and for the final PR.
 

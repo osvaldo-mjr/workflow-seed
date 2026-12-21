@@ -7,6 +7,7 @@ An adversarial review of the developer's own branch before the final push, so ou
 ## Ideas applied
 
 - [bounded-self-review](../ideas/bounded-self-review.md), [coverage-and-reuse-check](../ideas/coverage-and-reuse-check.md)
+- [plan-check](../ideas/plan-check.md): the pass starts from its list instead of rebuilding it
 - [review-catalog-that-learns](../ideas/review-catalog-that-learns.md), [delegate-and-review](../ideas/delegate-and-review.md)
 
 ## Interview answers that change it
@@ -20,7 +21,7 @@ SKILL.md:
 
 1. Scope: the base branch, the full diff, read each touched function whole with its callers.
 2. The questions per changed function: what happens the second time, does every path apply the rule, boundary values, can each test fail for its own defect, is every comment true. Adapt the examples to this codebase.
-3. Coverage, reuse and business rules, once per pass: the business folder's path, and that behavior with no rule id or requirement behind it is reported as an invented rule. Quality, in the same step: each quality requirement has the proof the plan named, each "does not apply" of the plan is checked against the diff, and no new entry point, list, write or visible piece does less than its neighbors and `quality.md` do.
+3. Coverage, reuse and business rules, once per pass, starting from the plan check's list when the task skill ran one: the business folder's path, and that behavior with no rule id or requirement behind it is reported as an invented rule. Quality, in the same step: each quality requirement has the proof the plan named, each "does not apply" of the plan is checked against the diff, and no new entry point, list, write or visible piece does less than its neighbors and `quality.md` do.
 4. The catalog: `references/index.md` (one line per category) and category files; load only what applies.
 5. Verification: run focused tests, mutate each guard and see red, restore.
 6. Findings: each fixed, disproved with `file:line`, accepted with a reason, or a follow up; pass limit and push gate.
