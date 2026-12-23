@@ -1,6 +1,6 @@
 # Interview
 
-Ask only what the project study did not answer. Each topic says what the answer changes and the default when the developer has no preference. Ask in one numbered batch, each question with your recommendation.
+Ask only what the project study did not answer. Each topic says what the answer changes and the default when the developer has no preference. Topic 8 (Languages) comes first, alone. The rest is asked in one numbered batch, each question with your recommendation.
 
 ## Policy
 
@@ -45,9 +45,13 @@ Asked in `START.md` phase 1, before anything else. Not repeated here.
 
 ## Languages
 
-8. Language for chat with the developer, and for files (code, comments, docs, commits, PRs, skills)?
-    Changes: every generated file.
-    Default: chat in the developer's language, files in the repository's language.
+8. The developer chose the language of every place before phase 1 (`START.md`, "Before phase 1: languages"). Here, first and alone, only what phase 2 found about that map, and nothing when it found nothing:
+   - each row chosen "as the project does today", with what phase 2 saw. When it is one language, say it and the row is settled. When it is mixed (half of the comments in one language, half in another) or there is nothing to see (one commit or a README with only a title is nothing), ask which language new work follows, with your recommendation;
+   - each row where the choice differs from what the project does today, in one line: new work follows the choice, and existing files, comments and history stay as they are unless the developer asks to change them;
+   - the product's languages, when the project shows more than the map names.
+   Then give the final map back once, every row with its language (no row still says "as the project does today"). The developer's choice stands in every row: never change one because of what the project does.
+    Changes: every generated file; the language map in the Communication section of `claude-md`, which every skill follows; the plan language of topic 12.
+    Default: none. A row is never filled without the developer's choice.
 
 ## Project initials
 
@@ -68,9 +72,9 @@ Asked in `START.md` phase 1, before anything else. Not repeated here.
 
 ## Visual plans
 
-12. Asked when the task skill will be created. In which language do you read plans? Which name and which one color should the page carry? Where may plan pages live (a folder outside the repository)? Which screen sizes matter? How does the app switch theme (local storage key, query parameter, none)? Its local URL, and how to sign in for screenshots (a test account and the path of a file with its password, never the password itself)? Is there, or may there be, a development only showcase route that renders the real components with fixture data? Where is Playwright (a package.json that has it)? How do you open local files (a plain path, or a Windows path for a WSL file)?
+12. Asked when the task skill will be created. Which name and which one color should the page carry? Where may plan pages live (a folder outside the repository)? Which screen sizes matter? How does the app switch theme (local storage key, query parameter, none)? Its local URL, and how to sign in for screenshots (a test account and the path of a file with its password, never the password itself)? Is there, or may there be, a development only showcase route that renders the real components with fixture data? Where is Playwright (a package.json that has it)? How do you open local files (a plain path, or a Windows path for a WSL file)?
     Changes: `plan-config.json` and the strings file of the task skill; without a showcase the layout block is always left out with that reason.
-    Default: plans in the chat language; the repository name and the example's color; desktop 1280, phone 390 and 375x667; layout left out until a showcase exists; Playwright installed only with the developer's ok.
+    Default: plans in the language the map of topic 8 gives them (the chat language when it gave none); the repository name and the example's color; desktop 1280, phone 390 and 375x667; layout left out until a showcase exists; Playwright installed only with the developer's ok.
 
 ## Business
 

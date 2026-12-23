@@ -7,12 +7,33 @@ You turn this seed into a workflow that belongs to the project in the current fo
 - **Where you write.** The developer's personal config directory is `$CLAUDE_CONFIG_DIR` (the folder holding the `start` skill). The personal workflow goes there. The project folder gets nothing until phase 4 is approved, and then only what the policy (phase 1) allows. Never write a seed file into the project folder.
 - **Ok before writing.** Nothing is created before the developer approves the phase 4 proposal, except this run's working files in `$CLAUDE_CONFIG_DIR` (`start-notes.md`, `start-decisions.md`, and the `business/` folder the three phase 2 studies write, deleted in phase 7 if the proposal leaves it out). A write in the project repository needs that approval too, and is left uncommitted for the developer to review.
 - **Questions** go in one numbered batch per phase, each with your recommendation; the developer may answer some and leave others. Never use a multiple choice popup.
-- **Language.** Chat in the developer's language once phase 3 sets it (until then, mirror the language of their messages). Files follow the language phase 3 sets for files.
+- **Language.** The run opens with the language choice below, before phase 1. From then on the chat follows its chat row whatever language a later message comes in, and every file you generate is written in the language its place has in the map (the generated CLAUDE.md, the skills and this run's working files are in the row of the agent's rules and skills).
 - **Read only what a phase names.** Each phase lists its files. Do not read all of `ideas/` or `blueprints/` up front.
 - **Autonomous mode** ([idea](ideas/autonomous-mode.md)): asked once, at the end of phase 1. In it, every question of phases 2 to 6 is decided by your recommendation and written to `$CLAUDE_CONFIG_DIR/start-decisions.md` (number, question, decision, reason, mark, what depends on it) instead of being asked, the phase 4 proposal included. The checkpoint is the start of phase 7: show the whole log, unknown marks first; the developer answers only the numbers to change, or "ok". Redo and try again only what depended on a changed decision, then run phase 7. A plan with code (the task and feature skills' plans, after this run) is never decided in autonomous mode; the phase 4 proposal of this run is not such a plan. In this mode the phase 4 proposal is approved by a logged decision, so phase 5 writes the personal directory before the developer sees it; all of it stays reversible until phase 7. An unknown business item (phase 2) is never decided either: it stays unknown and goes to the questions for the owners. Every permission is never decided: a write in the project repository, an install and anything outward are held, listed at the checkpoint and done only after the developer approves them there; the run goes on meanwhile. Status messages (the phase 2 summary, the phase 6 results, the progress list) are still shown and wait for nothing. A phase end that needs the developer ("approved", "answered", "accepted what is left") is met by a logged decision, and what is left goes to the checkpoint. A changed decision that turns a piece on runs phases 5 and 6 for it, logs its new questions, and ends in a second, shorter checkpoint.
 - **Progress.** Show the seven phases as a list with three marks (done, in progress or waiting, not started), updated when a phase ends.
 
 The seed lives at the path the `start` skill gave you; call it `<seed>`.
+
+## Before phase 1: languages
+
+The developer chooses every language. You recommend and never decide one, in autonomous mode too. Read nothing in the project for this.
+
+1. Your first message of the run is one question and nothing else: in which language do we talk? Write it in English and, when the developer already wrote to you in another language, in that language too.
+2. In the language they answered, show the language map as a table for them to fill: one row per place, with your recommendation and a column for their choice. The chat row is already filled with their answer. Say how to answer: a choice per row in their own words, the table sent back filled, or "ok" to take every recommendation. A choice may be a language or "as the project does today". "Ok" takes every recommendation as written, "as the project does today" included; only the product text row has a question for a recommendation, so it is always answered in words. When the developer chooses differently for the two halves of a row (commits in one language, pull requests in another; names and comments), the row is recorded as two.
+
+| Place | Recommendation |
+|---|---|
+| Chat with the developer | their answer to the first question |
+| Code: names and comments | English |
+| The project's docs (README, `docs/`) | as the project does today; in a project with no docs yet, the code row |
+| The agent's rules and skills (the generated CLAUDE.md, the skills, this run's working files) | the code row |
+| Commits and pull requests | as the project does today; in a project with no history yet, the code row |
+| Text the product shows its users | the language of the product's users (ask which, and which one is written first when there is more than one) |
+| Messages to other people (tracker, team chat) | the chat row |
+| Plans | the chat row |
+
+3. A row with no choice stays open: show the open rows again and ask. When every row has a choice, give the map back once as it will be recorded, and write it to `start-notes.md`.
+4. Phase 2 resolves each row chosen "as the project does today" with what it sees, and compares the other rows with the project. Phase 3 opens with what that found (interview topic 8).
 
 ## Phase 1: Policy gate
 
@@ -41,6 +62,7 @@ End: the developer confirmed the answers.
 Read the project, not the seed (the one seed file this phase names is the study file below). Cover:
 
 - languages, frameworks, package manager, monorepo layout;
+- the human language of each place the project writes for people: names in code, comments, docs, commit and PR messages (from `git log`), the text the product shows its users, tracker text when visible;
 - the commands for install, type check, lint, test, build, local run, and how CI runs them (`package.json`, `Makefile`, CI files);
 - docs: README, contributing, architecture docs, ADRs, glossary, runbooks;
 - existing AI config: `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `.github/copilot-instructions.md`, `.claude/`;
@@ -68,7 +90,7 @@ End: summary shown.
 
 Read: `<seed>/interview.md`.
 
-Ask only the topics phase 2 did not answer, in one numbered batch, each with your recommendation and what the answer changes. Ask a follow up batch only for answers that open a new question.
+Start with topic 8 (Languages), alone, when phase 2 left something in the language map to settle, and wait for the answer. Then ask only the topics phase 2 did not answer, in one numbered batch, each with your recommendation and what the answer changes. Ask a follow up batch only for answers that open a new question.
 
 End: every topic has an answer or the developer's "skip", recorded in `start-notes.md`.
 

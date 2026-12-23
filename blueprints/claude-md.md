@@ -14,7 +14,7 @@ The developer's own rules for every session in this company, loaded at startup f
 
 ## Interview answers that change it
 
-- Languages: the Communication section.
+- Languages (chosen before phase 1, settled in topic 8): the language map of the Communication section.
 - Git account: the identity check line.
 - Deploy model: how the Safety section words the merge rule.
 - Tracker and chat: what "outward" means in the ok list.
@@ -24,7 +24,7 @@ The developer's own rules for every session in this company, loaded at startup f
 
 ## Sections of the generated file
 
-1. **Communication**: chat and file languages; numbered questions with a recommendation; the progress list for work of three steps or more; a question is not a request; autonomous mode (the question at skill start, the decision log path, what it never covers, plans included, the checkpoint review).
+1. **Communication**: the language map, one short line per place as the developer confirmed it (chat; code names and comments; the project's docs; the agent's rules and skills, this file included; commits and pull requests; text the product shows; messages to other people; plans), and its three rules: the language of a message from the developer changes neither the language of a file nor the chat row; a one time request ("write this one in English") holds for that piece only; the map changes only when the developer says it is from now on, and then this section is edited, and files already written stay as they are unless the developer asks; numbered questions with a recommendation; the progress list for work of three steps or more; a question is not a request; autonomous mode (the question at skill start, the decision log path, what it never covers, plans included, the checkpoint review).
 2. **Environment**: repository path, runtime versions, the commands for local run, tests and gates (from phase 2), the git hosting identity and how to check it before every write; the business folder's path, read before any plan, and that a rule with no source there is asked, never assumed; that `quality.md` in the same folder is the floor for new code, and a target (a time, a browser, a percent) with no source is asked, never invented; that `reuse.md` there lists what exists to build an interface with, read before any new component, and where the catalog opens when there is one.
 3. **Safety**: what a merge does; the explicit ok list (push, PR, outward text, production, deleting); production untouched unless asked.
 4. **Before every push**: the gates by exit code and the self review rule (names the self review skill).
