@@ -148,4 +148,4 @@ In autonomous mode, first the checkpoint review (rules above); nothing below run
 2. Delete `$CLAUDE_CONFIG_DIR/start-notes.md` and `start-decisions.md` (after copying the decisions the developer changed into `seed-origin.md`) (phase 5 already moved what is worth keeping into memory).
 3. Delete the seed clone `<seed>` and the `start` skill folder `$CLAUDE_CONFIG_DIR/skills/start`.
 4. Check: `<seed>` and `$CLAUDE_CONFIG_DIR/skills/start` no longer exist, and `git status` in the project shows only what phase 4 approved.
-5. Tell the developer what was created, how the workflow improves itself from now on (retrospectives, the `updating-skills` piece), and that an improvement useful to any project can be sent back to the seed by hand.
+5. Tell the developer what was created, how the workflow improves itself from now on (retrospectives, the `updating-skills` piece), that the project opens from now on with `wseed` in its folder (or with `CLAUDE_CONFIG_DIR` set to this directory), and that an improvement useful to any project can be sent back to the seed by hand.

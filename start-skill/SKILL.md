@@ -5,6 +5,6 @@ description: Use when the developer runs /start to set up an AI workflow in a ne
 
 # Start
 
-The workflow seed (commit `<commit>`) is cloned at `<clone>`. Read nothing in the current folder yet. Read `<clone>/START.md` whole, then begin the run at its section "Before phase 1: languages". Read the other seed files only when `START.md` names them.
+The workflow seed (commit `<commit>`) is copied at `<clone>`. Read nothing in the current folder yet. Read `<clone>/START.md` whole, then begin the run at its section "Before phase 1: languages". Read the other seed files only when `START.md` names them.
 
-This skill and the clone are temporary: phase 7 of `START.md` deletes both.
+This skill and that copy are temporary: phase 7 of `START.md` deletes both.

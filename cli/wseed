@@ -1,0 +1,199 @@
+#!/bin/sh
+# wseed: prepares one project at a time for the workflow seed.
+# Installed once by install.sh, which keeps a copy of the seed in
+# WSEED_HOME and links this file into ~/.local/bin.
+# It never writes in a project folder.
+set -eu
+
+WSEED_HOME="${WSEED_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/workflow-seed}"
+WSEED_STATE="${WSEED_STATE:-${XDG_CONFIG_HOME:-$HOME/.config}/workflow-seed}"
+PROJECTS="$WSEED_STATE/projects"
+CLAUDE_BIN="${WSEED_CLAUDE:-claude}"
+TAB="$(printf '\t')"
+
+die() {
+  echo "wseed: $*" >&2
+  exit 2
+}
+
+usage() {
+  cat <<'EOF'
+usage: wseed [command]
+
+  wseed                 open Claude Code in this project with its config directory
+  wseed start [name]    prepare this project and open Claude Code on /start
+                        (config directory ~/.claude-<name>; name defaults to the folder name)
+  wseed link <name>     use the existing ~/.claude-<name> for this project, without /start
+  wseed open [args]     same as wseed alone; args go to Claude Code
+  wseed list            show the prepared projects and their config directories
+  wseed upgrade         update wseed and its copy of the seed
+  wseed version         show the commit of the seed copy
+  wseed help            show this text
+
+start option: --no-open prepares the project and does not open Claude Code.
+EOF
+}
+
+seed_commit() {
+  git -C "$WSEED_HOME" rev-parse --short HEAD
+}
+
+need_seed() {
+  [ -d "$WSEED_HOME/.git" ] || die "seed copy not found in $WSEED_HOME; run install.sh again"
+}
+
+# Prints the config directory recorded for a project path, or nothing.
+config_of() {
+  [ -f "$PROJECTS" ] || return 0
+  awk -F "$TAB" -v p="$1" '$1 == p { print $2; exit }' "$PROJECTS"
+}
+
+# Prints "<project><TAB><config>" for the current folder or its nearest
+# recorded parent, or nothing.
+find_project() {
+  dir="$(pwd -P)"
+  while :; do
+    found="$(config_of "$dir")"
+    if [ -n "$found" ]; then
+      printf '%s\t%s\n' "$dir" "$found"
+      return 0
+    fi
+    [ "$dir" = "/" ] && return 0
+    dir="$(dirname "$dir")"
+  done
+}
+
+record() {
+  mkdir -p "$WSEED_STATE"
+  tmp="$PROJECTS.tmp.$$"
+  if [ -f "$PROJECTS" ]; then
+    awk -F "$TAB" -v p="$1" '$1 != p' "$PROJECTS" > "$tmp"
+  else
+    : > "$tmp"
+  fi
+  printf '%s\t%s\n' "$1" "$2" >> "$tmp"
+  mv "$tmp" "$PROJECTS"
+}
+
+config_name() {
+  name="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9\n' '-' | sed -e 's/--*/-/g' -e 's/^-//' -e 's/-$//')"
+  [ -n "$name" ] || die "no usable name in '$1'; give one: wseed start <name>"
+  printf '%s\n' "$name"
+}
+
+open_claude() {
+  config="$1"
+  shift
+  if ! command -v "$CLAUDE_BIN" >/dev/null 2>&1; then
+    echo "Claude Code not found. Open it in this folder with CLAUDE_CONFIG_DIR=$config"
+    exit 0
+  fi
+  CLAUDE_CONFIG_DIR="$config" exec "$CLAUDE_BIN" "$@"
+}
+
+cmd_start() {
+  open=1
+  name=""
+  for arg in "$@"; do
+    case "$arg" in
+      --no-open) open=0 ;;
+      -*) die "unknown option $arg" ;;
+      *) [ -z "$name" ] || die "one name only"
+         name="$arg" ;;
+    esac
+  done
+  need_seed
+  project="$(pwd -P)"
+  [ "$project" != "$HOME" ] || die "run it inside the project folder, not in your home folder"
+  name="$(config_name "${name:-$(basename "$project")}")"
+  config="$HOME/.claude-$name"
+
+  known="$(config_of "$project")"
+  if [ -n "$known" ] && [ "$known" != "$config" ] && [ -d "$known" ]; then
+    die "this project already uses $known; open it with: wseed"
+  fi
+  if [ -e "$config/skills/start" ]; then
+    die "a /start run is already prepared in $config; open it with: wseed, then type /start"
+  fi
+  if [ -e "$config/seed-origin.md" ]; then
+    die "$config already holds a workflow (seed-origin.md); to use it in this project: wseed link $name"
+  fi
+
+  git -C "$WSEED_HOME" pull --quiet --ff-only 2>/dev/null \
+    || echo "wseed: could not update the seed copy, using the one on disk" >&2
+  run="$(mktemp -d "${TMPDIR:-/tmp}/workflow-seed-XXXXXX")"
+  git clone --quiet "$WSEED_HOME" "$run"
+  commit="$(git -C "$run" rev-parse --short HEAD)"
+
+  mkdir -p "$config/skills/start"
+  sed -e "s#<clone>#$run#g" -e "s#<commit>#$commit#g" \
+    "$run/start-skill/SKILL.md" > "$config/skills/start/SKILL.md"
+  record "$project" "$config"
+
+  echo "Seed $commit copied to $run"
+  echo "Config directory: $config"
+  echo "From now on, open this project with: wseed"
+  if [ "$open" -eq 0 ]; then
+    echo "Next: run wseed in this folder and type /start"
+    exit 0
+  fi
+  echo "Opening Claude Code. If /start does not run by itself (a new config directory asks you to sign in first), type /start."
+  open_claude "$config" "/start"
+}
+
+cmd_link() {
+  [ "$#" -eq 1 ] || die "usage: wseed link <name>"
+  name="$(config_name "$1")"
+  config="$HOME/.claude-$name"
+  [ -d "$config" ] || die "$config does not exist; to create it: wseed start $name"
+  project="$(pwd -P)"
+  record "$project" "$config"
+  echo "$project now opens with $config. Open it with: wseed"
+}
+
+cmd_open() {
+  found="$(find_project)"
+  [ -n "$found" ] || die "this folder is not prepared; run: wseed start (new workflow) or wseed link <name> (existing config directory)"
+  config="$(printf '%s' "$found" | cut -f 2)"
+  [ -d "$config" ] || die "$config no longer exists; run wseed start again"
+  open_claude "$config" "$@"
+}
+
+cmd_list() {
+  if [ ! -s "$PROJECTS" ]; then
+    echo "No project prepared yet. Run wseed start inside a project."
+    return 0
+  fi
+  while IFS="$TAB" read -r project config; do
+    note=""
+    [ -d "$project" ] || note="  (project folder missing)"
+    [ -d "$config" ] || note="  (config directory missing)"
+    [ ! -e "$config/skills/start" ] || note="  (/start not finished)"
+    printf '%s\n    %s%s\n' "$project" "$config" "$note"
+  done < "$PROJECTS"
+}
+
+cmd_upgrade() {
+  need_seed
+  before="$(seed_commit)"
+  git -C "$WSEED_HOME" pull --quiet --ff-only || die "could not update $WSEED_HOME"
+  after="$(seed_commit)"
+  if [ "$before" = "$after" ]; then
+    echo "Already up to date ($after)"
+  else
+    echo "Updated $before to $after"
+  fi
+}
+
+command="${1:-open}"
+[ "$#" -eq 0 ] || shift
+case "$command" in
+  start) cmd_start "$@" ;;
+  link) cmd_link "$@" ;;
+  open) cmd_open "$@" ;;
+  list) cmd_list ;;
+  upgrade) cmd_upgrade ;;
+  version) need_seed; seed_commit ;;
+  help|-h|--help) usage ;;
+  *) usage >&2; exit 2 ;;
+esac
