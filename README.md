@@ -2,11 +2,11 @@
 
 Ideas for working with an AI coding agent (Claude Code) that proved themselves in daily use, written so a session can turn them into a workflow that fits a new project.
 
-This is not a skill pack. Nothing here is installed as is. When you run `/start` in a new project, the session:
+This is not a skill pack. Nothing here is installed as is. When you run `/start` in a new project, the session first asks which language to talk in and shows a table of the places the project writes in (code, docs, the agent's rules, commits, product text, messages, plans) with a recommendation for each, and you choose every one. Then it:
 
 1. asks about the company's AI usage and knowledge sharing policy, and stops if AI use is not allowed;
 2. studies the project (stack, commands, docs, conventions, history) its business (who uses it, main flows, domain rules) its quality baseline (the gates and what the code already practices in security, performance, reliability, accessibility and six more categories) and what it has to build an interface with (shared components, duplicates, styles, and whether a catalog exists), each item marked as read, inferred or unknown, with the questions to take to the owners;
-3. interviews you about what the code cannot tell (chat tool, task tracker, monitoring, code review, deploy model, languages, the project's initials);
+3. interviews you about what the code cannot tell (chat tool, task tracker, monitoring, code review, deploy model, the project's initials);
 4. proposes the files it will create and where, and waits for your ok;
 5. creates your CLAUDE.md, the business folder (with the quality baseline and the reuse inventory) the agent reads before every plan, a local component catalog when the project has none and you approve it, memory organization, a project manager skill (`jarvis`) and the skills that fit (task, feature, self review, manual test and others), named with the project's initials;
 6. tries each one on a real task of the project;
