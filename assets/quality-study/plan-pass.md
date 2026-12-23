@@ -22,6 +22,7 @@ The section is short on purpose. Only a hazard specific to this task becomes a r
 9. Never invent a target. A number comes from the baseline, the task or a person. With no number, the requirement is "same as `<neighbor>`", naming the closest one; when neighbors disagree, ask.
 10. Questions: what only a person can decide (a target nobody wrote, a trade between two categories, a requirement with no origin) and what only an outside system's documentation answers. Each with your recommendation and the requirement that waits for it.
 11. A task with no trigger fired gets one line: "Quality: none applies (reason)".
+12. When the plan is a page, the section is written into the `quality` key of `plan.json` and its requirements into `requirements`, as the visual plans reference says, with the same content as the output below.
 
 ## Triggers
 

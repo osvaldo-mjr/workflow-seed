@@ -18,6 +18,7 @@ The section is short on purpose. Its table holds what the task adapts and what i
 7. Every adapted or created piece that lives in a shared folder or a kit gets, in the same task: its row in `reuse.md`, and its entry in the catalog with the states the task uses, when there is a catalog (a scene of the screen, when the catalog shows screens).
 8. A piece the task wanted to reuse and could not (the data it needs is missing) is one line under the table, with the reason.
 9. A task with no interface and no shared logic gets one line: "Reuse: nothing to reuse (reason)".
+10. When the plan is a page, the section is written into the `reuse` key of `plan.json`, as the visual plans reference says, with the same content as the output below.
 
 ## Output in the plan
 

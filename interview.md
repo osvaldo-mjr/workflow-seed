@@ -68,9 +68,9 @@ Asked in `START.md` phase 1, before anything else. Not repeated here.
 
 ## Visual plans
 
-12. Asked when the task skill will be created. In which language do you read plans? Where may plan pages live (a folder outside the repository)? Which screen sizes matter? How does the app switch theme (local storage key, query parameter, none)? Its local URL, and how to sign in for screenshots (a test account and the path of a file with its password, never the password itself)? Is there, or may there be, a development only showcase route that renders the real components with fixture data? Where is Playwright (a package.json that has it)? How do you open local files (a plain path, or a Windows path for a WSL file)?
+12. Asked when the task skill will be created. In which language do you read plans? Which name and which one color should the page carry? Where may plan pages live (a folder outside the repository)? Which screen sizes matter? How does the app switch theme (local storage key, query parameter, none)? Its local URL, and how to sign in for screenshots (a test account and the path of a file with its password, never the password itself)? Is there, or may there be, a development only showcase route that renders the real components with fixture data? Where is Playwright (a package.json that has it)? How do you open local files (a plain path, or a Windows path for a WSL file)?
     Changes: `plan-config.json` and the strings file of the task skill; without a showcase the layout block is always left out with that reason.
-    Default: plans in the chat language; desktop 1280, phone 390 and 375x667; layout left out until a showcase exists; Playwright installed only with the developer's ok.
+    Default: plans in the chat language; the repository name and the example's color; desktop 1280, phone 390 and 375x667; layout left out until a showcase exists; Playwright installed only with the developer's ok.
 
 ## Business
 

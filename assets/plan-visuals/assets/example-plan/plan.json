@@ -1,367 +1,473 @@
 {
- "key": "42",
- "kind": "task",
- "title": "Readers reserve a book online",
- "chips": [
-  "Medium · target 1 day",
-  "Fictional example"
- ],
- "status": "waiting for your approval",
- "chat_summary": "Plan 42 is ready: <path printed by render_plan.py>\nA reader reserves an available copy from the book page; the copy is held for 3 days, then released.\nOne new table, one new server action, the book page gains a Reserve button.\nBlocks: module map, rules, sequence, states, database, concurrency. Left out: layout (no app in this example).\n3 questions. Answer \"approved\" or only the numbers you change.",
- "findings": [
-  {
-   "mark": "🟢",
-   "text": "Copies are counted in src/catalog/availability.ts:18 (availableCopies), already used by the book page."
-  },
-  {
-   "mark": "🟢",
-   "text": "Reuse: the loan flow locks the copy row with SELECT ... FOR UPDATE in src/loans/checkout.ts:44; reservations reuse that lock order (copy first, then reader)."
-  },
-  {
-   "mark": "🟢",
-   "text": "Reuse: no reservation code exists (git grep -n \"reserv\" src/ finds nothing)."
-  },
-  {
-   "mark": "🟡",
-   "text": "Business: B13, a reserved copy is held 3 days (the business folder marks it inferred: docs/rules.md:12 says it, no code found)."
-  },
-  {
-   "mark": "🟢",
-   "text": "Business: B12, a reader holds at most 5 loans (src/loans/limits.ts:9, line opened again); reservations do not count as loans."
-  },
-  {
-   "mark": "🟢",
-   "text": "Quality: applies to Security (a new action writes a reader's data), Reliability (two readers at once, the hourly job), Accessibility and Mobile (a new button and three messages), Texts (the messages and the date). Does not apply to Performance (no list, one row read by its key), Compatibility (a new table, nothing stored changes shape) or Legal (no consent, nothing kept beyond the reservation)."
-  },
-  {
-   "mark": "🟢",
-   "text": "Quality, same as neighbors: the sign in check of src/loans/checkout.ts:14 (N3, the access tests of gate G2); the shared Button with its label (N21, lint gate G1); the date through formatDate (N40)."
-  },
-  {
-   "mark": "🔴",
-   "text": "Quality: no smallest screen is written anywhere (N27, nobody decided); the plan uses 375 by 667, the smallest size the end to end tests run at (question 4)."
-  },
-  {
-   "mark": "🔴",
-   "text": "Whether a reader may hold more than one reservation at a time: only the library staff know (question 1)."
-  }
- ],
- "blocks": {
-  "module_map": {
-   "mermaid": "flowchart TB\n  subgraph Screen\n    P[\"<b>1</b> BookPage\"]:::changed\n  end\n  subgraph Server\n    A[\"<b>2</b> reserveCopy action\"]:::new\n    J[\"<b>3</b> releaseExpired job\"]:::new\n  end\n  subgraph Core\n    V[availableCopies]:::reused\n    L[lockCopy]:::reused\n  end\n  subgraph Tables\n    R[(\"<b>4</b> reservations\")]:::new\n    C[(copies)]:::reused\n  end\n  P -->|calls| A\n  A -.->|reuses| V\n  A -.->|reuses| L\n  A -->|writes| R\n  J -->|writes| R\n  L --> C\n  classDef new fill:#b7ebc4,stroke:#2e7d32,color:#111\n  classDef changed fill:#ffe7a3,stroke:#b8860b,color:#111\n  classDef reused fill:#e3e3e3,stroke:#888,color:#111",
-   "changes": [
+  "key": "42",
+  "kind": "task",
+  "title": "Readers reserve a book online",
+  "chips": [
+    "Medium · target 1 day",
+    "Fictional example"
+  ],
+  "status": "waiting for your approval",
+  "chat_summary": "A reader reserves an available copy from the book page; the copy is held for 3 days, then released. Fictional example: no path here exists.\n\nOne new table, one new server action and an hourly job; the book page gains a Reserve button. Nobody has decided whether a reader may hold more than one reservation, nor the smallest screen the page must work on: both are questions.\n\nIn the page: module map, rules, sequence, states, database and concurrency. Left out: layout (this example has no app to take screenshots from).\n\n4 questions, each with my recommendation.",
+  "findings": [
     {
-     "n": 1,
-     "kind": "changed",
-     "before": "Shows the number of available copies",
-     "after": "Adds a Reserve button when a copy is free and the reader has no active reservation",
-     "affected": "Only this page; the catalog list keeps its own tests"
+      "mark": "🟢",
+      "text": "Copies are counted in src/catalog/availability.ts:18 (availableCopies), already used by the book page."
     },
     {
-     "n": 2,
-     "kind": "new",
-     "before": "",
-     "after": "Locks the copy, checks it is free, inserts the reservation, returns the hold end date",
-     "affected": "None"
+      "mark": "🟢",
+      "text": "The loan flow locks the copy row with SELECT ... FOR UPDATE in `src/loans/checkout.ts:44`; reservations use the same lock order (copy first, then reader)."
     },
     {
-     "n": 3,
-     "kind": "new",
-     "before": "",
-     "after": "Every hour, marks reservations past their hold end as expired",
-     "affected": "None"
+      "mark": "🟢",
+      "text": "No reservation code exists: `git grep -n \"reserv\" src/` finds nothing."
     },
     {
-     "n": 4,
-     "kind": "new",
-     "before": "",
-     "after": "One row per reservation: copy, reader, status, hold end",
-     "affected": "Loans read it to refuse lending a held copy (test in task T4)"
+      "mark": "🔴",
+      "text": "Whether a reader may hold more than one reservation at a time: only the library staff know (question 1)."
+    },
+    {
+      "mark": "🔴",
+      "text": "No smallest screen is written anywhere (N27 of the quality baseline, nobody decided); the plan uses 375 by 667, the smallest size the end to end tests run at (question 4)."
     }
-   ]
-  },
-  "rules": {
-   "mermaid": "flowchart TB\n  S[Reader presses Reserve] --> Q1{Signed in?}\n  Q1 -- no --> E1([R1: 'Sign in to reserve this book'])\n  Q1 -- yes --> Q2{Already holds a reservation?}\n  Q2 -- yes --> E2([R2: 'You already have a book on hold'])\n  Q2 -- no --> Q3{Copy still free after the lock?}\n  Q3 -- no --> E3([R3: 'Someone reserved the last copy a moment ago'])\n  Q3 -- yes --> W[Insert reservation, hold 3 days] --> E4([\"R4: 'Reserved until {date}'\"])"
-  },
-  "sequence": {
-   "mermaid": "sequenceDiagram\n  participant Page as BookPage\n  participant Act as reserveCopy\n  participant DB as Database\n  Page->>Act: reserve(bookId)\n  rect rgb(255,243,205)\n  note over Act,DB: transaction\n  Act->>DB: lock copy row (FOR UPDATE)\n  DB-->>Act: copy, free\n  Act->>DB: insert reservation\n  end\n  Act-->>Page: reserved until date\n  Act->>Act: send confirmation email (after commit)"
-  },
-  "states": {
-   "mermaid": "stateDiagram-v2\n  direction LR\n  [*] --> Active: t1\n  Active --> Collected: t2\n  Active --> Expired: t3\n  Active --> Canceled: t4\n  class Active,Collected,Expired,Canceled new\n  classDef new fill:#b7ebc4,stroke:#2e7d32,color:#111",
-   "transitions": [
-    {
-     "code": "t1",
-     "from_to": "none → Active",
-     "cause": "reserveCopy succeeds"
+  ],
+  "blocks": {
+    "module_map": {
+      "mermaid": "flowchart TB\n  subgraph Screen\n    P[\"<b>1</b> BookPage\"]:::changed\n  end\n  subgraph Server\n    A[\"<b>2</b> reserveCopy action\"]:::new\n    J[\"<b>3</b> releaseExpired job\"]:::new\n  end\n  subgraph Core\n    V[availableCopies]:::reused\n    L[lockCopy]:::reused\n  end\n  subgraph Tables\n    R[(\"<b>4</b> reservations\")]:::new\n    C[(copies)]:::reused\n  end\n  P -->|calls| A\n  A -.->|reuses| V\n  A -.->|reuses| L\n  A -->|writes| R\n  J -->|writes| R\n  L --> C\n  classDef new fill:#b7ebc4,stroke:#2e7d32,color:#111\n  classDef changed fill:#ffe7a3,stroke:#b8860b,color:#111\n  classDef reused fill:#e3e3e3,stroke:#888,color:#111",
+      "changes": [
+        {
+          "n": 1,
+          "kind": "changed",
+          "before": "Shows the number of available copies",
+          "after": "Adds a Reserve button when a copy is free and the reader has no active reservation",
+          "affected": "Only this page; the catalog list keeps its own tests"
+        },
+        {
+          "n": 2,
+          "kind": "new",
+          "before": "",
+          "after": "Locks the copy, checks it is free, inserts the reservation, returns the hold end date",
+          "affected": "None"
+        },
+        {
+          "n": 3,
+          "kind": "new",
+          "before": "",
+          "after": "Every hour, marks reservations past their hold end as expired",
+          "affected": "None"
+        },
+        {
+          "n": 4,
+          "kind": "new",
+          "before": "",
+          "after": "One row per reservation: copy, reader, status, hold end",
+          "affected": "Loans read it to refuse lending a held copy (test in task T4)"
+        }
+      ]
     },
-    {
-     "code": "t2",
-     "from_to": "Active → Collected",
-     "cause": "The copy is lent to the same reader"
+    "rules": {
+      "mermaid": "flowchart TB\n  S[Reader presses Reserve] --> Q1{Signed in?}\n  Q1 -- no --> E1([R1: 'Sign in to reserve this book'])\n  Q1 -- yes --> Q2{Already holds a reservation?}\n  Q2 -- yes --> E2([R2: 'You already have a book on hold'])\n  Q2 -- no --> Q3{Copy still free after the lock?}\n  Q3 -- no --> E3([R3: 'Someone reserved the last copy a moment ago'])\n  Q3 -- yes --> W[Insert reservation, hold 3 days] --> E4([\"R4: 'Reserved until {date}'\"])"
     },
-    {
-     "code": "t3",
-     "from_to": "Active → Expired",
-     "cause": "releaseExpired finds the hold end in the past"
+    "sequence": {
+      "mermaid": "sequenceDiagram\n  participant Page as BookPage\n  participant Act as reserveCopy\n  participant DB as Database\n  Page->>Act: reserve(bookId)\n  rect rgb(255,243,205)\n  note over Act,DB: transaction\n  Act->>DB: lock copy row (FOR UPDATE)\n  DB-->>Act: copy, free\n  Act->>DB: insert reservation\n  end\n  Act-->>Page: reserved until date\n  Act->>Act: send confirmation email (after commit)"
     },
-    {
-     "code": "t4",
-     "from_to": "Active → Canceled",
-     "cause": "The reader cancels"
+    "states": {
+      "mermaid": "stateDiagram-v2\n  direction LR\n  [*] --> Active: t1\n  Active --> Collected: t2\n  Active --> Expired: t3\n  Active --> Canceled: t4\n  class Active,Collected,Expired,Canceled new\n  classDef new fill:#b7ebc4,stroke:#2e7d32,color:#111",
+      "transitions": [
+        {
+          "code": "t1",
+          "from_to": "none → Active",
+          "cause": "reserveCopy succeeds"
+        },
+        {
+          "code": "t2",
+          "from_to": "Active → Collected",
+          "cause": "The copy is lent to the same reader"
+        },
+        {
+          "code": "t3",
+          "from_to": "Active → Expired",
+          "cause": "releaseExpired finds the hold end in the past"
+        },
+        {
+          "code": "t4",
+          "from_to": "Active → Canceled",
+          "cause": "The reader cancels"
+        },
+        {
+          "kind": "forbidden",
+          "from_to": "Expired → Active",
+          "cause": "A new reservation is a new row"
+        },
+        {
+          "kind": "no_arrow",
+          "from_to": "Collected → any",
+          "cause": "Final state"
+        }
+      ]
     },
-    {
-     "kind": "forbidden",
-     "from_to": "Expired → Active",
-     "cause": "A new reservation is a new row"
+    "database": {
+      "map_mermaid": "flowchart LR\n  R[(reservations)]:::new -->|each reservation is for 1 copy; a copy has at most 1 active reservation| C[(copies)]:::reused\n  R -->|each reservation belongs to 1 reader; a reader has at most 1 active| U[(readers)]:::reused\n  classDef new fill:#b7ebc4,stroke:#2e7d32,color:#111\n  classDef changed fill:#ffe7a3,stroke:#b8860b,color:#111\n  classDef reused fill:#e3e3e3,stroke:#888,color:#111",
+      "tables": [
+        {
+          "name": "reservations",
+          "status": "new",
+          "columns": [
+            {
+              "name": "id",
+              "before": "",
+              "after": "uuid, primary key",
+              "kind": "new"
+            },
+            {
+              "name": "copy_id",
+              "before": "",
+              "after": "uuid, not null, references copies",
+              "kind": "new"
+            },
+            {
+              "name": "reader_id",
+              "before": "",
+              "after": "uuid, not null, references readers",
+              "kind": "new"
+            },
+            {
+              "name": "status",
+              "before": "",
+              "after": "text, not null: active, collected, expired, canceled",
+              "kind": "new"
+            },
+            {
+              "name": "hold_until",
+              "before": "",
+              "after": "timestamptz, not null",
+              "kind": "new"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Create the reservations table.",
+        "Add a unique index on copy_id where status is active, so a copy has one active reservation.",
+        "Add a unique index on reader_id where status is active, so a reader holds one book."
+      ],
+      "production": [
+        {
+          "q": "Do existing rows change?",
+          "a": "No, the table is new."
+        },
+        {
+          "q": "Does it lock, and for how long?",
+          "a": "Only the new table; no lock on copies or readers."
+        },
+        {
+          "q": "Before or after the deploy?",
+          "a": "Before: the new code needs the table."
+        },
+        {
+          "q": "How to undo?",
+          "a": "Drop the table; nothing else refers to it."
+        }
+      ],
+      "sql": "create table reservations (\n  id uuid primary key default gen_random_uuid(),\n  copy_id uuid not null references copies(id),\n  reader_id uuid not null references readers(id),\n  status text not null check (status in ('active','collected','expired','canceled')),\n  hold_until timestamptz not null\n);\ncreate unique index reservations_one_per_copy on reservations(copy_id) where status = 'active';\ncreate unique index reservations_one_per_reader on reservations(reader_id) where status = 'active';"
     },
-    {
-     "kind": "no_arrow",
-     "from_to": "Collected → any",
-     "cause": "Final state"
+    "concurrency": {
+      "scenario": "Two readers press Reserve on the last free copy at the same moment.",
+      "columns": [
+        "Reader A",
+        "Database",
+        "Reader B"
+      ],
+      "cases": [
+        {
+          "title": "Reader A takes the lock first",
+          "mermaid": "sequenceDiagram\n  autonumber\n  participant A as Reader A\n  participant DB as Database\n  participant B as Reader B\n  A->>DB: lock copy\n  B->>DB: lock copy\n  rect rgb(235,235,235)\n  note over B: waits\n  end\n  A->>DB: insert reservation, commit\n  DB-->>B: lock granted, copy no longer free\n  DB-->>B: R3 message",
+          "rows": [
+            {
+              "n": 1,
+              "left": "Asks for the lock",
+              "db": "copy locked for A",
+              "right": ""
+            },
+            {
+              "n": 2,
+              "left": "",
+              "db": "B waits",
+              "right": "Asks for the lock"
+            },
+            {
+              "n": 3,
+              "left": "Reservation saved",
+              "db": "commit, lock released",
+              "right": ""
+            },
+            {
+              "n": 4,
+              "left": "",
+              "db": "B reads the copy again: held",
+              "right": "Gets the lock"
+            },
+            {
+              "n": 5,
+              "left": "",
+              "db": "",
+              "right": "Sees R3"
+            }
+          ],
+          "result": "A holds the copy; B sees 'Someone reserved the last copy a moment ago'."
+        },
+        {
+          "title": "Reader B takes the lock first",
+          "mermaid": "sequenceDiagram\n  autonumber\n  participant A as Reader A\n  participant DB as Database\n  participant B as Reader B\n  B->>DB: lock copy\n  A->>DB: lock copy\n  rect rgb(235,235,235)\n  note over A: waits\n  end\n  B->>DB: insert reservation, commit\n  DB-->>A: lock granted, copy no longer free\n  DB-->>A: R3 message",
+          "rows": [
+            {
+              "n": 1,
+              "left": "",
+              "db": "copy locked for B",
+              "right": "Asks for the lock"
+            },
+            {
+              "n": 2,
+              "left": "Asks for the lock",
+              "db": "A waits",
+              "right": ""
+            },
+            {
+              "n": 3,
+              "left": "",
+              "db": "commit, lock released",
+              "right": "Reservation saved"
+            },
+            {
+              "n": 4,
+              "left": "Gets the lock",
+              "db": "A reads the copy again: held",
+              "right": ""
+            },
+            {
+              "n": 5,
+              "left": "Sees R3",
+              "db": "",
+              "right": ""
+            }
+          ],
+          "result": "B holds the copy; A sees the same R3 message. The unique index is the second guard."
+        }
+      ]
     }
-   ]
   },
-  "database": {
-   "map_mermaid": "flowchart LR\n  R[(reservations)]:::new -->|each reservation is for 1 copy; a copy has at most 1 active reservation| C[(copies)]:::reused\n  R -->|each reservation belongs to 1 reader; a reader has at most 1 active| U[(readers)]:::reused\n  classDef new fill:#b7ebc4,stroke:#2e7d32,color:#111\n  classDef changed fill:#ffe7a3,stroke:#b8860b,color:#111\n  classDef reused fill:#e3e3e3,stroke:#888,color:#111",
-   "tables": [
+  "left_out": [
     {
-     "name": "reservations",
-     "status": "new",
-     "columns": [
+      "block": "layout",
+      "reason": "this example has no app to take screenshots from; a real plan with a screen change shows the showcase screenshots here"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "A reader who is not signed in sees 'Sign in to reserve this book' and nothing is saved.",
+      "origin": "task"
+    },
+    {
+      "id": "R2",
+      "text": "A reader with an active reservation sees 'You already have a book on hold'.",
+      "origin": "question 1"
+    },
+    {
+      "id": "R3",
+      "text": "When the last copy is taken between page load and the lock, the reader sees 'Someone reserved the last copy a moment ago'.",
+      "origin": "task",
+      "category": "Reliability",
+      "hazard": "2, two at once",
+      "proof": "the two concurrent calls of T2"
+    },
+    {
+      "id": "R4",
+      "text": "A successful reservation holds the copy 3 days and shows 'Reserved until {date}'.",
+      "origin": "B13"
+    },
+    {
+      "id": "R5",
+      "text": "An active reservation past its hold end becomes expired within one hour.",
+      "origin": "developer's decision",
+      "outside_rules": true
+    },
+    {
+      "id": "R6",
+      "text": "At 375 by 667, with the longest refusal message shown, the Reserve button and the message are both in view without scrolling.",
+      "origin": "N27, question 4",
+      "category": "Mobile",
+      "hazard": "8, the smallest screen",
+      "proof": "manual step at 375 by 667",
+      "outside_rules": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "what": "Migration: reservations table and the two unique indexes",
+      "files": "db/migrations/0042_reservations.sql",
+      "reqs": "R2, R3",
+      "test": "Migration test: a second active row for the same copy fails",
+      "depends": "",
+      "model": "small"
+    },
+    {
+      "id": "T2",
+      "what": "reserveCopy action with the copy lock",
+      "files": "src/reservations/reserve.ts",
+      "reqs": "R1, R2, R3, R4",
+      "test": "Unit tests per rule end, plus two concurrent calls where only one wins",
+      "depends": "T1",
+      "model": "medium"
+    },
+    {
+      "id": "T3",
+      "what": "releaseExpired job",
+      "files": "src/reservations/release.ts",
+      "reqs": "R5",
+      "test": "A reservation one minute past its hold end is expired after a run",
+      "depends": "T1",
+      "model": "small"
+    },
+    {
+      "id": "T4",
+      "what": "Reserve button on the book page; loans refuse a held copy",
+      "files": "src/pages/book.tsx, src/loans/checkout.ts",
+      "reqs": "R1, R2, R4, R6",
+      "test": "Page test per state; checkout test with a held copy; manual test step at 375 by 667 with each message",
+      "depends": "T2",
+      "model": "medium"
+    }
+  ],
+  "parallel_note": "T2 and T3 can run in parallel after T1; T4 waits for T2. Review: one diff review per task, then the full self review before the final push.",
+  "questions": [
+    {
+      "n": 1,
+      "text": "May a reader hold more than one reservation at a time?",
+      "recommendation": "No, one at a time; the unique index makes it easy to change later."
+    },
+    {
+      "n": 2,
+      "text": "Is 3 days the right hold, as docs/rules.md says?",
+      "recommendation": "Yes, keep 3 days and make it a setting."
+    },
+    {
+      "n": 3,
+      "text": "Should the reader get an email when a reservation expires?",
+      "recommendation": "a, the email needs a template and an opt out that nobody has asked for yet; b doubles the size of the task.",
+      "options": [
+        "a. Not in this task; a follow up if staff ask for it",
+        "b. Yes, in this task",
+        "c. Never: the book page already shows it"
+      ],
+      "weak": "b"
+    },
+    {
+      "n": 4,
+      "text": "Is 375 by 667 the smallest screen this page must work on?",
+      "recommendation": "Yes: it is the smallest size the project's own tests use."
+    }
+  ],
+  "business": [
+    {
+      "id": "B12",
+      "mark": "🟢",
+      "text": "A reader holds at most 5 loans (`src/loans/limits.ts:9`, line opened again); reservations do not count as loans."
+    },
+    {
+      "id": "B13",
+      "mark": "🟡",
+      "text": "A reserved copy is held 3 days (the business folder marks it inferred: `docs/rules.md:12` says it, no code found). Question 2."
+    }
+  ],
+  "reuse": {
+    "rows": [
       {
-       "name": "id",
-       "before": "",
-       "after": "uuid, primary key",
-       "kind": "new"
+        "piece": "Reserve button with a pending state",
+        "choice": "adapt",
+        "what": "U3 Button: new optional `pending` prop that disables it and shows the spinner",
+        "why": "used in 31 files, the prop is optional so none changes; the loan button gets the same state later"
       },
       {
-       "name": "copy_id",
-       "before": "",
-       "after": "uuid, not null, references copies",
-       "kind": "new"
+        "piece": "Refusal message under the button",
+        "choice": "reuse",
+        "what": "U9 InlineMessage (`error`)",
+        "why": "D2 lists it beside U10 Banner with no standard chosen; the book page's neighbors use U9 (question open in the inventory)"
       },
       {
-       "name": "reader_id",
-       "before": "",
-       "after": "uuid, not null, references readers",
-       "kind": "new"
-      },
-      {
-       "name": "status",
-       "before": "",
-       "after": "text, not null: active, collected, expired, canceled",
-       "kind": "new"
-      },
-      {
-       "name": "hold_until",
-       "before": "",
-       "after": "timestamptz, not null",
-       "kind": "new"
+        "piece": "Hold end date",
+        "choice": "create",
+        "what": "new `holdEnd(date)` in `src/reservations/hold.ts`",
+        "why": "H3 `formatDate` formats a date and does not add days; H7 `dueDate` is tied to loan rules; only reservations use it"
       }
-     ]
-    }
-   ],
-   "steps": [
-    "Create the reservations table.",
-    "Add a unique index on copy_id where status is active, so a copy has one active reservation.",
-    "Add a unique index on reader_id where status is active, so a reader holds one book."
-   ],
-   "production": [
-    {
-     "q": "Do existing rows change?",
-     "a": "No, the table is new."
-    },
-    {
-     "q": "Does it lock, and for how long?",
-     "a": "Only the new table; no lock on copies or readers."
-    },
-    {
-     "q": "Before or after the deploy?",
-     "a": "Before: the new code needs the table."
-    },
-    {
-     "q": "How to undo?",
-     "a": "Drop the table; nothing else refers to it."
-    }
-   ],
-   "sql": "create table reservations (\n  id uuid primary key default gen_random_uuid(),\n  copy_id uuid not null references copies(id),\n  reader_id uuid not null references readers(id),\n  status text not null check (status in ('active','collected','expired','canceled')),\n  hold_until timestamptz not null\n);\ncreate unique index reservations_one_per_copy on reservations(copy_id) where status = 'active';\ncreate unique index reservations_one_per_reader on reservations(reader_id) where status = 'active';"
+    ],
+    "as_is": "U1 Page, U5 Card, H3 `formatDate`, H4 `lockCopy`, `availableCopies`.",
+    "tokens": "the shared color and type tokens; no token for spacing: sizes as in the loan button row.",
+    "raw": "none.",
+    "not_drawn": "the book page with the longest refusal message on the smallest phone (question 4).",
+    "could_not": "none.",
+    "updates": "U3 row and its catalog entry (the `pending` state); no row for `holdEnd` (not shared)."
   },
-  "concurrency": {
-   "scenario": "Two readers press Reserve on the last free copy at the same moment.",
-   "columns": [
-    "Reader A",
-    "Database",
-    "Reader B"
-   ],
-   "cases": [
-    {
-     "title": "Reader A takes the lock first",
-     "mermaid": "sequenceDiagram\n  autonumber\n  participant A as Reader A\n  participant DB as Database\n  participant B as Reader B\n  A->>DB: lock copy\n  B->>DB: lock copy\n  rect rgb(235,235,235)\n  note over B: waits\n  end\n  A->>DB: insert reservation, commit\n  DB-->>B: lock granted, copy no longer free\n  DB-->>B: R3 message",
-     "rows": [
+  "quality": {
+    "changes": "W1 `reservations` rows inserted by `reserveCopy`; W2 status set to expired by the hourly job; V1 the Reserve button and three messages on the book page. Approach: one row per reservation, the copy row locked while it is written.",
+    "categories": [
       {
-       "n": 1,
-       "left": "Asks for the lock",
-       "db": "copy locked for A",
-       "right": ""
+        "name": "Security and privacy",
+        "applies": true,
+        "why": "a new action writes a reader's data (W1)"
       },
       {
-       "n": 2,
-       "left": "",
-       "db": "B waits",
-       "right": "Asks for the lock"
+        "name": "Performance",
+        "applies": false,
+        "why": "no list, one row read by its key"
       },
       {
-       "n": 3,
-       "left": "Reservation saved",
-       "db": "commit, lock released",
-       "right": ""
+        "name": "Reliability",
+        "applies": true,
+        "why": "two readers at once (W1), the hourly job run twice (W2)"
       },
       {
-       "n": 4,
-       "left": "",
-       "db": "B reads the copy again: held",
-       "right": "Gets the lock"
+        "name": "Accessibility",
+        "applies": true,
+        "why": "a new button and three messages (V1)"
       },
       {
-       "n": 5,
-       "left": "",
-       "db": "",
-       "right": "Sees R3"
+        "name": "Mobile",
+        "applies": true,
+        "why": "the button and its message on the smallest screen (V1)"
+      },
+      {
+        "name": "Texts",
+        "applies": true,
+        "why": "three messages and a date"
+      },
+      {
+        "name": "Compatibility",
+        "applies": false,
+        "why": "a new table, nothing stored changes shape"
+      },
+      {
+        "name": "Observability",
+        "applies": true,
+        "why": "the job logs how many reservations it expired"
+      },
+      {
+        "name": "Legal",
+        "applies": false,
+        "why": "no consent, nothing kept beyond the reservation"
+      },
+      {
+        "name": "Cost",
+        "applies": false,
+        "why": "no outside service is called"
       }
-     ],
-     "result": "A holds the copy; B sees 'Someone reserved the last copy a moment ago'."
-    },
-    {
-     "title": "Reader B takes the lock first",
-     "mermaid": "sequenceDiagram\n  autonumber\n  participant A as Reader A\n  participant DB as Database\n  participant B as Reader B\n  B->>DB: lock copy\n  A->>DB: lock copy\n  rect rgb(235,235,235)\n  note over A: waits\n  end\n  B->>DB: insert reservation, commit\n  DB-->>A: lock granted, copy no longer free\n  DB-->>A: R3 message",
-     "rows": [
-      {
-       "n": 1,
-       "left": "",
-       "db": "copy locked for B",
-       "right": "Asks for the lock"
-      },
-      {
-       "n": 2,
-       "left": "Asks for the lock",
-       "db": "A waits",
-       "right": ""
-      },
-      {
-       "n": 3,
-       "left": "",
-       "db": "commit, lock released",
-       "right": "Reservation saved"
-      },
-      {
-       "n": 4,
-       "left": "Gets the lock",
-       "db": "A reads the copy again: held",
-       "right": ""
-      },
-      {
-       "n": 5,
-       "left": "Sees R3",
-       "db": "",
-       "right": ""
-      }
-     ],
-     "result": "B holds the copy; A sees the same R3 message. The unique index is the second guard."
-    }
-   ]
+    ],
+    "neighbors": [
+      "Security: the sign in check of `src/loans/checkout.ts:14` (N3; the access tests of gate G2).",
+      "Accessibility: the shared Button with its label (N21, lint gate G1).",
+      "Texts: the date through `formatDate` (N40)."
+    ],
+    "walked": "W2 twice (setting expired is idempotent); V1 keyboard (the shared Button handles it).",
+    "left_out": "none."
   }
- },
- "left_out": [
-  {
-   "block": "layout",
-   "reason": "this example has no app to take screenshots from; a real plan with a screen change shows the showcase screenshots here"
-  }
- ],
- "requirements": [
-  {
-   "id": "R1",
-   "text": "A reader who is not signed in sees 'Sign in to reserve this book' and nothing is saved. (task)"
-  },
-  {
-   "id": "R2",
-   "text": "A reader with an active reservation sees 'You already have a book on hold'. (question 1)"
-  },
-  {
-   "id": "R3",
-   "text": "When the last copy is taken between page load and the lock, the reader sees 'Someone reserved the last copy a moment ago'. (task; Reliability, hazard 2, origin N12, proof: the two concurrent calls of T2)"
-  },
-  {
-   "id": "R4",
-   "text": "A successful reservation holds the copy 3 days and shows 'Reserved until {date}'. (B13, question 2 if it changes)"
-  },
-  {
-   "id": "R5",
-   "text": "An active reservation past its hold end becomes expired within one hour. (developer's decision)"
-  },
-  {
-   "id": "R6",
-   "text": "At 375 by 667, with the longest refusal message shown, the Reserve button and the message are both in view without scrolling. (Mobile, hazard 8, origin N27 and question 4, proof: manual step at that size)"
-  }
- ],
- "tasks": [
-  {
-   "id": "T1",
-   "what": "Migration: reservations table and the two unique indexes",
-   "files": "db/migrations/0042_reservations.sql",
-   "reqs": "R2, R3",
-   "test": "Migration test: a second active row for the same copy fails",
-   "depends": "",
-   "model": "small"
-  },
-  {
-   "id": "T2",
-   "what": "reserveCopy action with the copy lock",
-   "files": "src/reservations/reserve.ts",
-   "reqs": "R1, R2, R3, R4",
-   "test": "Unit tests per rule end, plus two concurrent calls where only one wins",
-   "depends": "T1",
-   "model": "medium"
-  },
-  {
-   "id": "T3",
-   "what": "releaseExpired job",
-   "files": "src/reservations/release.ts",
-   "reqs": "R5",
-   "test": "A reservation one minute past its hold end is expired after a run",
-   "depends": "T1",
-   "model": "small"
-  },
-  {
-   "id": "T4",
-   "what": "Reserve button on the book page; loans refuse a held copy",
-   "files": "src/pages/book.tsx, src/loans/checkout.ts",
-   "reqs": "R1, R2, R4, R6",
-   "test": "Page test per state; checkout test with a held copy; manual test step at 375 by 667 with each message",
-   "depends": "T2",
-   "model": "medium"
-  }
- ],
- "parallel_note": "T2 and T3 can run in parallel after T1; T4 waits for T2. Review: one diff review per task, then the full self review before the final push.",
- "questions": [
-  {
-   "n": 1,
-   "text": "May a reader hold more than one reservation at a time?",
-   "recommendation": "No, one at a time; the unique index makes it easy to change later."
-  },
-  {
-   "n": 2,
-   "text": "Is 3 days the right hold, as docs/rules.md says?",
-   "recommendation": "Yes, keep 3 days and make it a setting."
-  },
-  {
-   "n": 3,
-   "text": "Should the reader get an email when a reservation expires?",
-   "recommendation": "Not in this task; a follow up if staff ask for it."
-  },
-  {
-   "n": 4,
-   "text": "Is 375 by 667 the smallest screen this page must work on?",
-   "recommendation": "Yes: it is the smallest size the project's own tests use."
-  }
- ]
 }

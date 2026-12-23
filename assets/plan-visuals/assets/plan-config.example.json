@@ -1,6 +1,8 @@
 {
   "lang": "en",
   "strings": "strings.en.json",
+  "project": "My Project",
+  "accent": "#2bd9e4",
   "plans_dir": "~/.claude-myproject/plans",
   "sizes": [
     {

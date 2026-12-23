@@ -3,7 +3,7 @@
 ## What
 When the code of a task is finished and the local gates pass, a reviewer subagent on the cheapest model compares the whole diff with the approved plan, item by item, like a checklist: each requirement, each task, each answer the developer gave to a question, each thing the plan said must not change and each thing it left out on purpose. Every item gets one status: done, partial, not done, changed from the plan, or something a diff cannot show. It also lists the hunks no item explains. The reviewer gets only the plan, the diff and a fixed brief: not the conversation, so it does not inherit the belief that the work is complete. It judges nothing and fixes nothing.
 
-The main session then opens the code behind every line that is not "done", because a cheap model errs. What is missing is done or goes to the developer as a decision. What changed is shown to the developer with its reason and recorded in the plan and in the pull request body ("Changed from the plan"). Nothing is accepted in silence.
+The main session then opens the code behind every line that is not "done", because a cheap model errs. What is missing is done or goes to the developer as a decision. What changed is shown to the developer with its reason and recorded in the plan and in the pull request body ("Changed from the plan"). With visual plans the result is written into the plan and the page opens with it. Nothing is accepted in silence.
 
 It belongs to no single skill: any skill that executes a plan runs it (a task, a part of a feature, and the final step of a feature against the phase plan).
 
